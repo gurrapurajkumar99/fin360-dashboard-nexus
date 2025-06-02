@@ -1,12 +1,29 @@
 
+import React, { useEffect, useState } from 'react';
 import { DashboardOverview } from "@/components/DashboardOverview";
 import { AccountsSection } from "@/components/AccountsSection";
 import { TransactionsSection } from "@/components/TransactionsSection";
 import { BudgetSection } from "@/components/BudgetSection";
 import { InvestmentsSection } from "@/components/InvestmentsSection";
+import { FinancialHealthScore } from "@/components/FinancialHealthScore";
+import { ConsentManager } from "@/components/ConsentManager";
+import { NotificationCenter } from "@/components/NotificationCenter";
+import { LoginForm } from "@/components/LoginForm";
 import { Header } from "@/components/Header";
 
 const Index = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    // Check if user is authenticated
+    const authStatus = localStorage.getItem('fin360_authenticated');
+    setIsAuthenticated(authStatus === 'true');
+  }, []);
+
+  if (!isAuthenticated) {
+    return <LoginForm />;
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-emerald-50">
       <Header />
@@ -22,14 +39,24 @@ const Index = () => {
         
         <DashboardOverview />
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <AccountsSection />
-          <BudgetSection />
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <TransactionsSection />
-          <InvestmentsSection />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <AccountsSection />
+              <BudgetSection />
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <TransactionsSection />
+              <InvestmentsSection />
+            </div>
+          </div>
+          
+          <div className="space-y-8">
+            <FinancialHealthScore />
+            <NotificationCenter />
+            <ConsentManager />
+          </div>
         </div>
       </main>
     </div>

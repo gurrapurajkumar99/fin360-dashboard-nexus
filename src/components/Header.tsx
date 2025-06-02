@@ -1,8 +1,13 @@
 
-import { Bell, Settings, User } from "lucide-react";
+import { Bell, Settings, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Header = () => {
+  const handleLogout = () => {
+    localStorage.removeItem('fin360_authenticated');
+    window.location.reload();
+  };
+
   return (
     <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -22,6 +27,9 @@ export const Header = () => {
           </Button>
           <Button variant="ghost" size="icon">
             <User className="h-5 w-5" />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={handleLogout}>
+            <LogOut className="h-5 w-5" />
           </Button>
         </div>
       </div>
