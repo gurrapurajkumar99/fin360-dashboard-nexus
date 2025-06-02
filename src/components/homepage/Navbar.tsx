@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Globe, Menu, X } from 'lucide-react';
-import { useLanguage, languages } from '@/contexts/LanguageContext';
+import { useLanguage, languages, Language } from '@/contexts/LanguageContext';
 import { LoginForm } from '@/components/LoginForm';
 
 export const Navbar = () => {
@@ -67,7 +67,7 @@ export const Navbar = () => {
                     <button
                       key={lang.code}
                       onClick={() => {
-                        setLanguage(lang.code);
+                        setLanguage(lang.code as Language);
                         setShowLanguageDropdown(false);
                       }}
                       className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors ${

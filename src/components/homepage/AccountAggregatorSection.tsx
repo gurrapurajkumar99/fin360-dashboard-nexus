@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Shield, Eye, TrendingUp, Bell, Database, Users } from 'lucide-react';
+import { Shield, Eye, TrendingUp, Bell, Database, Users, BarChart3 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export const AccountAggregatorSection = () => {
