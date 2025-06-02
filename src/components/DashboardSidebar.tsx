@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { 
   Home, 
@@ -15,22 +14,24 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 export const DashboardSidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const navigate = useNavigate();
 
   const menuItems = [
-    { icon: Home, label: 'Dashboard', active: true },
-    { icon: TrendingUp, label: 'Investments' },
-    { icon: CreditCard, label: 'Loans' },
-    { icon: Shield, label: 'Insurance' },
-    { icon: FileText, label: 'Documents' },
-    { icon: Landmark, label: 'Accounts', badge: 'New' },
-    { icon: Receipt, label: 'Tax' },
-    { icon: FileText, label: 'Reports' },
-    { icon: Gift, label: 'Rewards', badge: 'New' },
-    { icon: HelpCircle, label: 'Support' },
-    { icon: Settings, label: 'Settings' },
+    { icon: Home, label: 'Dashboard', active: true, path: '/dashboard' },
+    { icon: TrendingUp, label: 'Investments', path: '/investments' },
+    { icon: CreditCard, label: 'Loans', path: '/loans' },
+    { icon: Shield, label: 'Insurance', path: '/insurance' },
+    { icon: FileText, label: 'Documents', path: '/documents' },
+    { icon: Landmark, label: 'Accounts', badge: 'New', path: '/accounts' },
+    { icon: Receipt, label: 'Tax', path: '/tax' },
+    { icon: FileText, label: 'Reports', path: '/reports' },
+    { icon: Gift, label: 'Rewards', badge: 'New', path: '/rewards' },
+    { icon: HelpCircle, label: 'Support', path: '/support' },
+    { icon: Settings, label: 'Settings', path: '/settings' },
   ];
 
   return (
@@ -60,6 +61,7 @@ export const DashboardSidebar = () => {
           return (
             <div key={item.label} className="relative">
               <button
+                onClick={() => navigate(item.path)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                   item.active 
                     ? 'bg-orange-50 text-orange-600 border-l-4 border-orange-500' 

@@ -7,6 +7,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Homepage } from "./pages/Homepage";
 import Index from "./pages/Index";
+import { RegisterForm } from "./components/RegisterForm";
+import { ImprovedLoginForm } from "./components/ImprovedLoginForm";
+import { LoansPage } from "./pages/LoansPage";
+import { DocumentsPage } from "./pages/DocumentsPage";
+import { InvestmentsPage } from "./pages/InvestmentsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,7 +25,12 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Homepage />} />
+            <Route path="/register" element={<RegisterForm />} />
+            <Route path="/login" element={<ImprovedLoginForm />} />
             <Route path="/dashboard" element={<Index />} />
+            <Route path="/loans" element={<LoansPage />} />
+            <Route path="/documents" element={<DocumentsPage />} />
+            <Route path="/investments" element={<InvestmentsPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
