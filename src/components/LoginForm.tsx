@@ -5,12 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Shield, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const LoginForm = () => {
   const [step, setStep] = useState<'pan' | 'otp' | 'consent'>('pan');
   const [panNumber, setPanNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handlePanSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,9 +35,9 @@ export const LoginForm = () => {
   };
 
   const handleConsentAccept = () => {
-    // Simulate login success - in real app, this would redirect to dashboard
+    // Simulate login success - redirect to dashboard
     localStorage.setItem('fin360_authenticated', 'true');
-    window.location.reload();
+    navigate('/dashboard');
   };
 
   return (
