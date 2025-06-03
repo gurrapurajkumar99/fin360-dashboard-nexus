@@ -53,35 +53,45 @@ export const FeaturesSection = () => {
   ];
 
   return (
-    <section id="features" className="py-20 bg-white">
+    <section id="features" className="py-16 md:py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              {t('features.title')}
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              {t('features.subtitle')}
-            </p>
+          {/* Header with background image */}
+          <div className="text-center mb-12 md:mb-16 relative">
+            <div className="absolute inset-0 flex justify-center items-center opacity-10">
+              <img 
+                src="/lovable-uploads/0bbfed57-a476-4af0-924f-d9e6fa172447.png" 
+                alt="Data analytics background" 
+                className="w-64 md:w-96 h-auto"
+              />
+            </div>
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                {t('features.title')}
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                {t('features.subtitle')}
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
                 <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-                  <CardContent className="p-6 text-center">
-                    <div className="mb-6">
-                      <div className={`w-16 h-16 mx-auto rounded-2xl bg-${feature.color}-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                        <Icon className={`h-8 w-8 text-${feature.color}-600`} />
+                  <CardContent className="p-4 md:p-6 text-center">
+                    <div className="mb-4 md:mb-6">
+                      <div className={`w-12 h-12 md:w-16 md:h-16 mx-auto rounded-2xl bg-${feature.color}-100 flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                        <Icon className={`h-6 w-6 md:h-8 md:w-8 text-${feature.color}-600`} />
                       </div>
-                      <div className="text-4xl mb-2">{feature.image}</div>
+                      <div className="text-2xl md:text-4xl mb-2">{feature.image}</div>
                     </div>
                     
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                    <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-2 md:mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                       {feature.description}
                     </p>
                   </CardContent>
