@@ -12,6 +12,12 @@ import { ImprovedLoginForm } from "./components/ImprovedLoginForm";
 import { LoansPage } from "./pages/LoansPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { InvestmentsPage } from "./pages/InvestmentsPage";
+import { InsurancePage } from "./pages/InsurancePage";
+import { AccountsPage } from "./pages/AccountsPage";
+import { TaxPage } from "./pages/TaxPage";
+import { RewardsPage } from "./pages/RewardsPage";
+import { SupportPage } from "./pages/SupportPage";
+import { SettingsPage } from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +37,12 @@ const App = () => (
             <Route path="/loans" element={<LoansPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/investments" element={<InvestmentsPage />} />
+            <Route path="/insurance" element={<InsurancePage />} />
+            <Route path="/accounts" element={<AccountsPage />} />
+            <Route path="/tax" element={<TaxPage />} />
+            <Route path="/rewards" element={<RewardsPage />} />
+            <Route path="/support" element={<SupportPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
