@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -207,7 +206,7 @@ export const LoansPage = () => {
                 <div className="space-y-4">
                   {currentLoans.map((loan) => {
                     const Icon = loan.icon;
-                    const completionPercentage = (loan.completedMonths / loan.tenure) * 100;
+                    const completionPercentage = (Number(loan.completedMonths) / Number(loan.tenure)) * 100;
                     
                     return (
                       <Card key={loan.id} className="bg-white shadow-md">

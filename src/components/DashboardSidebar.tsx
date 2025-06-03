@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -6,7 +5,6 @@ import {
   LayoutDashboard, 
   TrendingUp, 
   CreditCard,
-  Cards,
   Shield, 
   FileText, 
   Banknote, 
@@ -28,7 +26,7 @@ export const DashboardSidebar = () => {
     { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
     { icon: TrendingUp, label: 'Investments', path: '/investments' },
     { icon: CreditCard, label: 'Loans', path: '/loans' },
-    { icon: Cards, label: 'Cards', path: '/cards' },
+    { icon: CreditCard, label: 'Cards', path: '/cards' },
     { icon: Shield, label: 'Insurance', path: '/insurance' },
     { icon: FileText, label: 'Documents', path: '/documents' },
     { icon: Banknote, label: 'Accounts', path: '/accounts' },
