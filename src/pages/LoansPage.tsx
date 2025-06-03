@@ -206,7 +206,7 @@ export const LoansPage = () => {
                 <div className="space-y-4">
                   {currentLoans.map((loan) => {
                     const Icon = loan.icon;
-                    const completionPercentage = (Number(loan.completedMonths) / Number(loan.tenure)) * 100;
+                    const completionPercentage = (loan.completedMonths / loan.tenure) * 100;
                     
                     return (
                       <Card key={loan.id} className="bg-white shadow-md">
@@ -295,7 +295,7 @@ export const LoansPage = () => {
                               <Cell key={`cell-${index}`} fill={entry.color} />
                             ))}
                           </Pie>
-                          <Tooltip formatter={(value) => `₹${(value / 100000).toFixed(1)}L`} />
+                          <Tooltip formatter={(value) => `₹${(Number(value) / 100000).toFixed(1)}L`} />
                         </PieChart>
                       </ResponsiveContainer>
                     </CardContent>
@@ -313,7 +313,7 @@ export const LoansPage = () => {
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="month" />
                           <YAxis />
-                          <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
+                          <Tooltip formatter={(value) => `₹${Number(value).toLocaleString()}`} />
                           <Bar dataKey="homeLoan" stackId="a" fill="#FF6B35" />
                           <Bar dataKey="carLoan" stackId="a" fill="#F7931E" />
                           <Bar dataKey="personalLoan" stackId="a" fill="#FFD23F" />
