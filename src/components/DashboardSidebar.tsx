@@ -1,89 +1,98 @@
-import React, { useState } from 'react';
+
+import React from 'react';
+import { Button } from "@/components/ui/button";
+import { useNavigate, useLocation } from 'react-router-dom';
 import { 
-  Home, 
+  LayoutDashboard, 
   TrendingUp, 
-  CreditCard, 
+  CreditCard,
+  Cards,
   Shield, 
   FileText, 
-  Landmark,
-  Receipt,
+  Banknote, 
+  Calculator,
+  BarChart3,
   Gift,
   HelpCircle,
   Settings,
-  ChevronLeft,
-  ChevronRight
+  LogOut
 } from 'lucide-react';
-import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export const DashboardSidebar = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useLanguage();
 
   const menuItems = [
-    { icon: Home, label: 'Dashboard', active: true, path: '/dashboard' },
+    { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
     { icon: TrendingUp, label: 'Investments', path: '/investments' },
     { icon: CreditCard, label: 'Loans', path: '/loans' },
+    { icon: Cards, label: 'Cards', path: '/cards' },
     { icon: Shield, label: 'Insurance', path: '/insurance' },
     { icon: FileText, label: 'Documents', path: '/documents' },
-    { icon: Landmark, label: 'Accounts', badge: 'New', path: '/accounts' },
-    { icon: Receipt, label: 'Tax', path: '/tax' },
-    { icon: FileText, label: 'Reports', path: '/reports' },
-    { icon: Gift, label: 'Rewards', badge: 'New', path: '/rewards' },
+    { icon: Banknote, label: 'Accounts', path: '/accounts' },
+    { icon: Calculator, label: 'Tax', path: '/tax' },
+    { icon: BarChart3, label: 'Reports', path: '/reports' },
+    { icon: Gift, label: 'Rewards', path: '/rewards' },
     { icon: HelpCircle, label: 'Support', path: '/support' },
-    { icon: Settings, label: 'Settings', path: '/settings' },
+    { icon: Settings, label: 'Settings', path: '/settings' }
   ];
 
+  const handleLogout = () => {
+    localStorage.removeItem('fin360_authenticated');
+    navigate('/');
+  };
+
   return (
-    <div className={`bg-white border-r border-gray-200 transition-all duration-300 ${isCollapsed ? 'w-16' : 'w-64'}`}>
-      <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-        {!isCollapsed && (
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-r from-orange-500 to-green-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">F</span>
-            </div>
-            <span className="text-xl font-bold text-gray-800">Fin360</span>
+    <div className="w-64 bg-white border-r border-gray-200 h-screen flex flex-col">
+      {/* Logo */}
+      <div className="p-6 border-b border-gray-200">
+        <div className="flex items-center space-x-2">
+          <div className="w-8 h-8 bg-gradient-to-r from-orange-500 to-green-600 rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-sm">F</span>
           </div>
-        )}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="h-8 w-8 p-0"
-        >
-          {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-        </Button>
+          <span className="text-xl font-bold text-gray-900">Fin360</span>
+        </div>
       </div>
 
-      <nav className="p-4 space-y-2">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.label} className="relative">
-              <button
-                onClick={() => navigate(item.path)}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
-                  item.active 
-                    ? 'bg-orange-50 text-orange-600 border-l-4 border-orange-500' 
-                    : 'text-gray-600 hover:bg-gray-50'
+      {/* Menu Items */}
+      <div className="flex-1 py-4">
+        <nav className="space-y-1 px-3">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.path;
+            
+            return (
+              <Button
+                key={item.path}
+                variant={isActive ? "default" : "ghost"}
+                className={`w-full justify-start ${
+                  isActive 
+                    ? 'bg-gradient-to-r from-orange-500 to-green-600 text-white' 
+                    : 'text-gray-700 hover:bg-gray-100'
                 }`}
+                onClick={() => navigate(item.path)}
               >
-                <Icon className="h-5 w-5 flex-shrink-0" />
-                {!isCollapsed && (
-                  <>
-                    <span className="font-medium">{item.label}</span>
-                    {item.badge && (
-                      <span className="ml-auto bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">
-                        {item.badge}
-                      </span>
-                    )}
-                  </>
-                )}
-              </button>
-            </div>
-          );
-        })}
-      </nav>
+                <Icon className="h-4 w-4 mr-3" />
+                {item.label}
+              </Button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Logout */}
+      <div className="p-3 border-t border-gray-200">
+        <Button
+          variant="ghost"
+          className="w-full justify-start text-red-600 hover:bg-red-50 hover:text-red-700"
+          onClick={handleLogout}
+        >
+          <LogOut className="h-4 w-4 mr-3" />
+          Logout
+        </Button>
+      </div>
     </div>
   );
 };

@@ -14,14 +14,20 @@ import {
   Coffee,
   Car,
   Smartphone,
-  AlertTriangle
+  AlertTriangle,
+  Shield,
+  Check
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { useLanguage } from '@/contexts/LanguageContext';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
 export const AccountsPage = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('overview');
+  const [showConsentModal, setShowConsentModal] = useState(false);
+  const [accountsConnected, setAccountsConnected] = useState(true);
 
   const accounts = [
     {
@@ -58,30 +64,131 @@ export const AccountsPage = () => {
 
   const recentTransactions = [
     {
+      id: 1,
       merchant: 'Amazon.in',
       date: 'Today • 10:30 AM',
       bank: 'HDFC Bank',
       amount: '₹2,499',
       type: 'debit',
-      icon: ShoppingCart
+      icon: ShoppingCart,
+      category: 'Shopping',
+      status: 'completed'
     },
     {
+      id: 2,
       merchant: 'Salary Credit',
       date: 'Yesterday • 9:00 AM',
       bank: 'ICICI Bank',
       amount: '+₹75,000',
       type: 'credit',
-      icon: TrendingUp
+      icon: TrendingUp,
+      category: 'Income',
+      status: 'completed'
     },
     {
+      id: 3,
       merchant: 'Swiggy',
       date: 'May 15, 2025 • 8:30 PM',
       bank: 'SBI',
       amount: '₹750',
       type: 'debit',
-      icon: Coffee
+      icon: Coffee,
+      category: 'Food & Dining',
+      status: 'completed'
+    },
+    {
+      id: 4,
+      merchant: 'Uber',
+      date: 'May 14, 2025 • 6:15 PM',
+      bank: 'HDFC Bank',
+      amount: '₹385',
+      type: 'debit',
+      icon: Car,
+      category: 'Transportation',
+      status: 'completed'
+    },
+    {
+      id: 5,
+      merchant: 'Mobile Recharge',
+      date: 'May 13, 2025 • 2:30 PM',
+      bank: 'ICICI Bank',
+      amount: '₹399',
+      type: 'debit',
+      icon: Smartphone,
+      category: 'Utilities',
+      status: 'completed'
     }
   ];
+
+  const monthlySpending = [
+    { month: 'Jan', amount: 45000 },
+    { month: 'Feb', amount: 52000 },
+    { month: 'Mar', amount: 48000 },
+    { month: 'Apr', amount: 55000 },
+    { month: 'May', amount: 50000 },
+    { month: 'Jun', amount: 47000 }
+  ];
+
+  const ConsentModal = () => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <Card className="w-full max-w-md mx-4">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Shield className="h-5 w-5 text-blue-600" />
+            Account Aggregator Consent
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-gray-600">
+            Fin360 uses India's Account Aggregator framework to securely access your bank account data with your explicit consent.
+          </p>
+          
+          <div className="space-y-3">
+            <h4 className="font-semibold">We will access:</h4>
+            <ul className="space-y-2 text-sm">
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-green-600" />
+                Account balance information
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-green-600" />
+                Transaction history (last 12 months)
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-green-600" />
+                Account holder details
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-blue-50 p-3 rounded-lg">
+            <p className="text-sm text-blue-800">
+              <strong>Your data is secure:</strong> We only read your data, never store it on our servers. You can revoke access anytime.
+            </p>
+          </div>
+
+          <div className="flex gap-3">
+            <Button 
+              onClick={() => {
+                setShowConsentModal(false);
+                setAccountsConnected(true);
+              }}
+              className="flex-1"
+            >
+              I Consent
+            </Button>
+            <Button 
+              variant="outline" 
+              onClick={() => setShowConsentModal(false)}
+              className="flex-1"
+            >
+              Cancel
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-green-50">
@@ -224,10 +331,81 @@ export const AccountsPage = () => {
                         </div>
                       </div>
                     ))}
-                    <Button className="w-full bg-orange-500 hover:bg-orange-600">
+                    <Button 
+                      className="w-full bg-orange-500 hover:bg-orange-600"
+                      onClick={() => setShowConsentModal(true)}
+                    >
                       <Plus className="h-4 w-4 mr-2" />
                       Connect New Account
                     </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeTab === 'transactions' && (
+              <div className="space-y-6">
+                <Card className="bg-white shadow-md">
+                  <CardHeader>
+                    <CardTitle>Recent Transactions</CardTitle>
+                    <p className="text-gray-600">Your latest financial activity across all accounts</p>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {recentTransactions.map((transaction) => {
+                        const Icon = transaction.icon;
+                        return (
+                          <div key={transaction.id} className="flex items-center justify-between p-4 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div className="flex items-center space-x-4">
+                              <div className={`p-3 rounded-xl ${
+                                transaction.type === 'credit' ? 'bg-green-50' : 'bg-red-50'
+                              }`}>
+                                <Icon className={`h-5 w-5 ${
+                                  transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
+                                }`} />
+                              </div>
+                              <div>
+                                <h3 className="font-semibold text-gray-800">{transaction.merchant}</h3>
+                                <p className="text-sm text-gray-600">{transaction.date} • {transaction.bank}</p>
+                                <p className="text-xs text-gray-500">{transaction.category}</p>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className={`font-semibold ${
+                                transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
+                              }`}>
+                                {transaction.amount}
+                              </p>
+                              <Badge variant="outline" className="text-xs">
+                                {transaction.status}
+                              </Badge>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <Button variant="outline" className="w-full mt-4">
+                      View All Transactions
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Monthly Spending Trend */}
+                <Card className="bg-white shadow-md">
+                  <CardHeader>
+                    <CardTitle>Monthly Spending Trend</CardTitle>
+                    <p className="text-gray-600">Your spending pattern over the last 6 months</p>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <BarChart data={monthlySpending}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis />
+                        <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
+                        <Bar dataKey="amount" fill="#FF6B35" />
+                      </BarChart>
+                    </ResponsiveContainer>
                   </CardContent>
                 </Card>
               </div>
@@ -356,6 +534,8 @@ export const AccountsPage = () => {
           </div>
         </div>
       </div>
+
+      {showConsentModal && <ConsentModal />}
     </div>
   );
 };

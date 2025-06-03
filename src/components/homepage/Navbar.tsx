@@ -3,17 +3,13 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Globe, Menu, X } from 'lucide-react';
 import { useLanguage, languages, Language } from '@/contexts/LanguageContext';
-import { LoginForm } from '@/components/LoginForm';
+import { useNavigate } from 'react-router-dom';
 
 export const Navbar = () => {
   const { currentLanguage, setLanguage, t } = useLanguage();
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
-
-  if (showLogin) {
-    return <LoginForm />;
-  }
+  const navigate = useNavigate();
 
   return (
     <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
@@ -84,13 +80,13 @@ export const Navbar = () => {
             <div className="hidden md:flex items-center space-x-2">
               <Button
                 variant="ghost"
-                onClick={() => setShowLogin(true)}
+                onClick={() => navigate('/login')}
                 className="text-gray-700 hover:text-emerald-600"
               >
                 {t('nav.login')}
               </Button>
               <Button
-                onClick={() => setShowLogin(true)}
+                onClick={() => navigate('/register')}
                 className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white hover:from-emerald-600 hover:to-blue-700"
               >
                 {t('nav.register')}
@@ -131,13 +127,13 @@ export const Navbar = () => {
               <div className="pt-4 border-t border-gray-200 flex flex-col space-y-2">
                 <Button
                   variant="ghost"
-                  onClick={() => setShowLogin(true)}
+                  onClick={() => navigate('/login')}
                   className="justify-start text-gray-700 hover:text-emerald-600"
                 >
                   {t('nav.login')}
                 </Button>
                 <Button
-                  onClick={() => setShowLogin(true)}
+                  onClick={() => navigate('/register')}
                   className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white hover:from-emerald-600 hover:to-blue-700"
                 >
                   {t('nav.register')}

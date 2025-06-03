@@ -16,8 +16,11 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { useLanguage } from '@/contexts/LanguageContext';
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LineChart, Line } from 'recharts';
 
 export const LoansPage = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('current');
 
   const currentLoans = [
@@ -88,6 +91,27 @@ export const LoansPage = () => {
     }
   ];
 
+  const loanDistributionData = [
+    { name: 'Home Loan', value: 1850000, color: '#FF6B35' },
+    { name: 'Car Loan', value: 480000, color: '#F7931E' },
+    { name: 'Personal Loan', value: 85000, color: '#FFD23F' }
+  ];
+
+  const monthlyEMIData = [
+    { month: 'Jan', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 },
+    { month: 'Feb', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 },
+    { month: 'Mar', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 },
+    { month: 'Apr', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 },
+    { month: 'May', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 },
+    { month: 'Jun', homeLoan: 32500, carLoan: 12800, personalLoan: 8500 }
+  ];
+
+  const interestRateComparisonData = [
+    { loanType: 'Home Loan', currentRate: 8.5, marketAverage: 8.8 },
+    { loanType: 'Car Loan', currentRate: 9.2, marketAverage: 9.5 },
+    { loanType: 'Personal Loan', currentRate: 12.5, marketAverage: 13.2 }
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-green-50">
       <div className="flex">
@@ -110,6 +134,14 @@ export const LoansPage = () => {
               >
                 <CreditCard className="h-4 w-4" />
                 Current Loans
+              </Button>
+              <Button
+                variant={activeTab === 'analytics' ? 'default' : 'outline'}
+                onClick={() => setActiveTab('analytics')}
+                className="flex items-center gap-2"
+              >
+                <TrendingUp className="h-4 w-4" />
+                Analytics
               </Button>
               <Button
                 variant={activeTab === 'offers' ? 'default' : 'outline'}
@@ -235,6 +267,81 @@ export const LoansPage = () => {
                       </Card>
                     );
                   })}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'analytics' && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Loan Distribution Pie Chart */}
+                  <Card className="bg-white shadow-md">
+                    <CardHeader>
+                      <CardTitle>Loan Distribution</CardTitle>
+                      <p className="text-gray-600">Outstanding amount by loan type</p>
+                    </CardHeader>
+                    <CardContent>
+                      <ResponsiveContainer width="100%" height={300}>
+                        <PieChart>
+                          <Pie
+                            data={loanDistributionData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={60}
+                            outerRadius={120}
+                            paddingAngle={5}
+                            dataKey="value"
+                          >
+                            {loanDistributionData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.color} />
+                            ))}
+                          </Pie>
+                          <Tooltip formatter={(value) => `₹${(value / 100000).toFixed(1)}L`} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </CardContent>
+                  </Card>
+
+                  {/* Monthly EMI Trend */}
+                  <Card className="bg-white shadow-md">
+                    <CardHeader>
+                      <CardTitle>Monthly EMI Breakdown</CardTitle>
+                      <p className="text-gray-600">EMI payment distribution</p>
+                    </CardHeader>
+                    <CardContent>
+                      <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={monthlyEMIData}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="month" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
+                          <Bar dataKey="homeLoan" stackId="a" fill="#FF6B35" />
+                          <Bar dataKey="carLoan" stackId="a" fill="#F7931E" />
+                          <Bar dataKey="personalLoan" stackId="a" fill="#FFD23F" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </CardContent>
+                  </Card>
+
+                  {/* Interest Rate Comparison */}
+                  <Card className="bg-white shadow-md lg:col-span-2">
+                    <CardHeader>
+                      <CardTitle>Interest Rate Comparison</CardTitle>
+                      <p className="text-gray-600">Your rates vs market average</p>
+                    </CardHeader>
+                    <CardContent>
+                      <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={interestRateComparisonData}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="loanType" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `${value}%`} />
+                          <Bar dataKey="currentRate" fill="#10B981" name="Your Rate" />
+                          <Bar dataKey="marketAverage" fill="#EF4444" name="Market Average" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
             )}

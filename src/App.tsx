@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import { RegisterForm } from "./components/RegisterForm";
 import { ImprovedLoginForm } from "./components/ImprovedLoginForm";
 import { LoansPage } from "./pages/LoansPage";
+import { CardsPage } from "./pages/CardsPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { InvestmentsPage } from "./pages/InvestmentsPage";
 import { InsurancePage } from "./pages/InsurancePage";
@@ -35,6 +36,7 @@ const App = () => (
             <Route path="/login" element={<ImprovedLoginForm />} />
             <Route path="/dashboard" element={<Index />} />
             <Route path="/loans" element={<LoansPage />} />
+            <Route path="/cards" element={<CardsPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/investments" element={<InvestmentsPage />} />
             <Route path="/insurance" element={<InsurancePage />} />
