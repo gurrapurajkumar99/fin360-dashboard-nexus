@@ -5,11 +5,12 @@ import { HeroSection } from '@/components/homepage/HeroSection';
 import { FeaturesSection } from '@/components/homepage/FeaturesSection';
 import { AccountAggregatorSection } from '@/components/homepage/AccountAggregatorSection';
 import { ProductsSection } from '@/components/homepage/ProductsSection';
+import { InvestorSection } from '@/components/homepage/InvestorSection';
 import { TestimonialsSection } from '@/components/homepage/TestimonialsSection';
 import { TeamSection } from '@/components/homepage/TeamSection';
+import { BackersSection } from '@/components/homepage/BackersSection';
 import { CTASection } from '@/components/homepage/CTASection';
 import { Footer } from '@/components/homepage/Footer';
-import { BackersSection } from '@/components/homepage/BackersSection';
 
 export const Homepage = () => {
   return (
@@ -19,6 +20,7 @@ export const Homepage = () => {
       <FeaturesSection />
       <AccountAggregatorSection />
       <ProductsSection />
+      <InvestorSection />
       <TestimonialsSection />
       <TeamSection />
       <BackersSection />
