@@ -1,9 +1,135 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Linkedin, Twitter, Mail } from 'lucide-react';
 
+// Background removal utility functions
+const removeBackground = async (imageElement: HTMLImageElement): Promise<Blob> => {
+  try {
+    console.log('Starting background removal process...');
+    const { pipeline, env } = await import('@huggingface/transformers');
+    
+    // Configure transformers.js
+    env.allowLocalModels = false;
+    env.useBrowserCache = false;
+    
+    const segmenter = await pipeline('image-segmentation', 'Xenova/segformer-b0-finetuned-ade-512-512', {
+      device: 'webgpu',
+    });
+    
+    // Convert HTMLImageElement to canvas
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    if (!ctx) throw new Error('Could not get canvas context');
+    
+    canvas.width = imageElement.naturalWidth;
+    canvas.height = imageElement.naturalHeight;
+    ctx.drawImage(imageElement, 0, 0);
+    
+    // Get image data as base64
+    const imageData = canvas.toDataURL('image/jpeg', 0.8);
+    console.log('Image converted to base64');
+    
+    // Process the image with the segmentation model
+    console.log('Processing with segmentation model...');
+    const result = await segmenter(imageData);
+    
+    if (!result || !Array.isArray(result) || result.length === 0 || !result[0].mask) {
+      throw new Error('Invalid segmentation result');
+    }
+    
+    // Create a new canvas for the masked image
+    const outputCanvas = document.createElement('canvas');
+    outputCanvas.width = canvas.width;
+    outputCanvas.height = canvas.height;
+    const outputCtx = outputCanvas.getContext('2d');
+    
+    if (!outputCtx) throw new Error('Could not get output canvas context');
+    
+    // Draw original image
+    outputCtx.drawImage(canvas, 0, 0);
+    
+    // Apply the mask
+    const outputImageData = outputCtx.getImageData(0, 0, outputCanvas.width, outputCanvas.height);
+    const data = outputImageData.data;
+    
+    // Apply inverted mask to alpha channel
+    for (let i = 0; i < result[0].mask.data.length; i++) {
+      const alpha = Math.round((1 - result[0].mask.data[i]) * 255);
+      data[i * 4 + 3] = alpha;
+    }
+    
+    outputCtx.putImageData(outputImageData, 0, 0);
+    console.log('Mask applied successfully');
+    
+    // Convert canvas to blob
+    return new Promise((resolve, reject) => {
+      outputCanvas.toBlob(
+        (blob) => {
+          if (blob) {
+            console.log('Successfully created final blob');
+            resolve(blob);
+          } else {
+            reject(new Error('Failed to create blob'));
+          }
+        },
+        'image/png',
+        1.0
+      );
+    });
+  } catch (error) {
+    console.error('Error removing background:', error);
+    throw error;
+  }
+};
+
+const loadImage = (src: string): Promise<HTMLImageElement> => {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.crossOrigin = 'anonymous';
+    img.src = src;
+  });
+};
+
 export const TeamSection = () => {
+  const [processedImageUrl, setProcessedImageUrl] = useState<string>('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const originalImageUrl = '/lovable-uploads/c2748477-6c90-4e22-b7c0-3569eed06a6f.png';
+
+  useEffect(() => {
+    const processImage = async () => {
+      try {
+        setIsProcessing(true);
+        console.log('Loading image for background removal...');
+        
+        const imageElement = await loadImage(originalImageUrl);
+        const processedBlob = await removeBackground(imageElement);
+        const processedUrl = URL.createObjectURL(processedBlob);
+        
+        setProcessedImageUrl(processedUrl);
+        console.log('Background removal completed successfully');
+      } catch (error) {
+        console.error('Failed to process image:', error);
+        // Fallback to original image
+        setProcessedImageUrl(originalImageUrl);
+      } finally {
+        setIsProcessing(false);
+      }
+    };
+
+    processImage();
+
+    // Cleanup
+    return () => {
+      if (processedImageUrl && processedImageUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(processedImageUrl);
+      }
+    };
+  }, []);
+
   return (
     <section className="py-12 md:py-16 lg:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -23,11 +149,17 @@ export const TeamSection = () => {
             <Card className="max-w-md w-full hover:shadow-lg transition-all duration-300 bg-white">
               <CardContent className="p-6 md:p-8 text-center">
                 <div className="mb-6">
-                  <img 
-                    src="/lovable-uploads/014b7738-8c25-4067-9bec-dfb093df9f58.png" 
-                    alt="Raj Kumar Gurrapu - CEO & Founder" 
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto object-cover border-4 border-emerald-500 shadow-lg"
-                  />
+                  {isProcessing ? (
+                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto bg-gray-200 animate-pulse flex items-center justify-center border-4 border-emerald-500">
+                      <span className="text-sm text-gray-500">Processing...</span>
+                    </div>
+                  ) : (
+                    <img 
+                      src={processedImageUrl || originalImageUrl}
+                      alt="Raj Kumar Gurrapu - CEO & Founder" 
+                      className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto object-cover border-4 border-emerald-500 shadow-lg"
+                    />
+                  )}
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
                   Raj Kumar Gurrapu
