@@ -1,4 +1,5 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,87 +8,46 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
-
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 221.2 83.2% 53.3%;
     --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
     --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
   }
 
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-
     --card: 222.2 84% 4.9%;
     --card-foreground: 210 40% 98%;
-
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
-
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
-
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --ring: 224.3 76.3% 94.1%;
   }
 }
 
@@ -95,59 +55,102 @@
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* Enhanced responsive design utilities */
-@layer utilities {
-  .container {
-    @apply max-w-7xl mx-auto;
+    @apply bg-background text-foreground font-sans;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
   }
   
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* Enhanced mobile responsiveness and image handling */
+@layer utilities {
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
   
-  /* Image optimization */
+  /* Better image handling */
+  .img-responsive {
+    @apply w-full h-auto max-w-full object-cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  
+  /* Fallback for broken images */
   img {
-    @apply max-w-full h-auto;
+    @apply transition-opacity duration-300;
   }
   
-  /* Button hover effects */
-  .btn-hover {
-    @apply transform transition-all duration-200 hover:scale-105 active:scale-95;
+  img[src=""], img:not([src]) {
+    @apply opacity-0;
   }
   
-  /* Card animations */
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  /* Text line clamping */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   
-  /* Text responsive scaling */
-  .text-responsive {
-    @apply text-sm sm:text-base md:text-lg lg:text-xl;
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   
-  /* Responsive padding */
-  .section-padding {
-    @apply py-12 md:py-16 lg:py-20;
+  /* Better text scaling for all devices */
+  .text-responsive-xs { @apply text-xs sm:text-sm md:text-base; }
+  .text-responsive-sm { @apply text-sm sm:text-base md:text-lg; }
+  .text-responsive-base { @apply text-base sm:text-lg md:text-xl; }
+  .text-responsive-lg { @apply text-lg sm:text-xl md:text-2xl; }
+  .text-responsive-xl { @apply text-xl sm:text-2xl md:text-3xl; }
+  .text-responsive-2xl { @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl; }
+  .text-responsive-3xl { @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl; }
+  
+  /* Enhanced mobile-first spacing */
+  .spacing-xs { @apply space-y-2 sm:space-y-3 md:space-y-4; }
+  .spacing-sm { @apply space-y-4 sm:space-y-6 md:space-y-8; }
+  .spacing-md { @apply space-y-6 sm:space-y-8 md:space-y-12; }
+  .spacing-lg { @apply space-y-8 sm:space-y-12 md:space-y-16; }
+  
+  /* Better padding for sections */
+  .section-padding-sm { @apply py-8 sm:py-12 md:py-16; }
+  .section-padding-md { @apply py-12 sm:py-16 md:py-20 lg:py-24; }
+  .section-padding-lg { @apply py-16 sm:py-20 md:py-24 lg:py-32; }
+  
+  /* Touch-friendly interactive elements */
+  .touch-target { @apply min-h-[44px] min-w-[44px] flex items-center justify-center; }
+  
+  /* Responsive grids */
+  .grid-auto-fit-sm { @apply grid-cols-1 sm:grid-cols-2; }
+  .grid-auto-fit-md { @apply grid-cols-1 sm:grid-cols-2 lg:grid-cols-3; }
+  .grid-auto-fit-lg { @apply grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+  
+  /* Better gaps */
+  .gap-responsive-sm { @apply gap-3 sm:gap-4 md:gap-6; }
+  .gap-responsive-md { @apply gap-4 sm:gap-6 md:gap-8; }
+  .gap-responsive-lg { @apply gap-6 sm:gap-8 md:gap-12; }
+  
+  /* Focus styles for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-white;
   }
   
-  /* Mobile-first grid */
-  .responsive-grid {
-    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6;
+  .focus-ring-inset {
+    @apply focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500;
   }
 }
 
-/* Enhanced animations */
+/* Custom animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -158,7 +161,7 @@
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-30px);
+    transform: translateX(-20px);
   }
   to {
     opacity: 1;
@@ -169,11 +172,20 @@
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(30px);
+    transform: translateX(20px);
   }
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
   }
 }
 
@@ -189,39 +201,95 @@
   animation: slideInRight 0.6s ease-out;
 }
 
-/* Mobile optimization */
-@media (max-width: 640px) {
-  .mobile-padding {
-    @apply px-4 py-6;
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Better mobile navigation */
+@media (max-width: 768px) {
+  .mobile-menu {
+    @apply fixed inset-x-0 top-16 z-50 bg-white border-t border-gray-200 shadow-lg backdrop-blur-sm;
   }
   
-  .mobile-text {
-    @apply text-sm leading-relaxed;
-  }
-  
-  .mobile-button {
-    @apply w-full py-3 text-base;
+  .mobile-safe-area {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
-/* Tablet optimization */
-@media (min-width: 641px) and (max-width: 1024px) {
-  .tablet-grid {
-    @apply grid-cols-2 gap-6;
+/* Prose styling for blog content */
+.prose {
+  @apply text-gray-900 leading-relaxed;
+}
+
+.prose h2 {
+  @apply text-2xl font-bold text-gray-900 mt-8 mb-4;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold text-gray-900 mt-6 mb-3;
+}
+
+.prose p {
+  @apply mb-4 text-gray-700;
+}
+
+.prose ul {
+  @apply mb-4 pl-6;
+}
+
+.prose li {
+  @apply mb-2 text-gray-700;
+}
+
+.prose strong {
+  @apply font-semibold text-gray-900;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .text-gray-600 {
+    @apply text-gray-800;
   }
   
-  .tablet-text {
-    @apply text-base md:text-lg;
+  .text-gray-500 {
+    @apply text-gray-700;
   }
 }
 
-/* Desktop optimization */
-@media (min-width: 1025px) {
-  .desktop-grid {
-    @apply grid-cols-3 lg:grid-cols-4 gap-8;
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
   }
   
-  .desktop-spacing {
-    @apply space-y-8;
+  * {
+    @apply text-black bg-white;
   }
 }

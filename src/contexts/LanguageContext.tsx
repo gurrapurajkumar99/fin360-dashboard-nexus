@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export type Language = 'en' | 'hi' | 'ta' | 'te' | 'bn' | 'mr' | 'gu' | 'kn' | 'ml' | 'pa';
@@ -45,6 +44,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (lang: Language) => {
     setCurrentLanguage(lang);
     localStorage.setItem('fin360_language', lang);
+    // Force re-render of components
+    window.dispatchEvent(new Event('languageChange'));
   };
 
   const translations: Record<Language, Record<string, string>> = {
@@ -57,6 +58,31 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       'nav.faq': 'FAQ',
       'nav.login': 'Login',
       'nav.register': 'Register',
+      
+      // Login/Register
+      'login.title': 'Welcome Back',
+      'login.subtitle': 'Sign in to your Fin360 account',
+      'login.email': 'Email',
+      'login.password': 'Password',
+      'login.forgotPassword': 'Forgot Password?',
+      'login.signIn': 'Sign In',
+      'login.noAccount': 'Don\'t have an account?',
+      'login.signUp': 'Sign up',
+      'register.title': 'Create Account',
+      'register.subtitle': 'Join Fin360 today',
+      'register.name': 'Full Name',
+      'register.confirmPassword': 'Confirm Password',
+      'register.createAccount': 'Create Account',
+      'register.hasAccount': 'Already have an account?',
+      
+      // Dashboard
+      'dashboard.welcome': 'Welcome back',
+      'dashboard.overview': 'Financial Overview',
+      'dashboard.accounts': 'My Accounts',
+      'dashboard.transactions': 'Recent Transactions',
+      'dashboard.notifications': 'Notifications',
+      'dashboard.settings': 'Settings',
+      'dashboard.logout': 'Logout',
       
       // Hero Section
       'hero.title': 'Your Complete Financial Dashboard in One Place',
@@ -147,6 +173,31 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       'nav.login': 'लॉगिन',
       'nav.register': 'रजिस्टर करें',
       
+      // Login/Register
+      'login.title': 'वापस आपका स्वागत है',
+      'login.subtitle': 'अपने Fin360 खाते में साइन इन करें',
+      'login.email': 'ईमेल',
+      'login.password': 'पासवर्ड',
+      'login.forgotPassword': 'पासवर्ड भूल गए?',
+      'login.signIn': 'साइन इन करें',
+      'login.noAccount': 'कोई खाता नहीं है?',
+      'login.signUp': 'साइन अप करें',
+      'register.title': 'खाता बनाएं',
+      'register.subtitle': 'आज ही Fin360 में शामिल हों',
+      'register.name': 'पूरा नाम',
+      'register.confirmPassword': 'पासवर्ड की पुष्टि करें',
+      'register.createAccount': 'खाता बनाएं',
+      'register.hasAccount': 'पहले से खाता है?',
+      
+      // Dashboard
+      'dashboard.welcome': 'वापसी पर स्वागत है',
+      'dashboard.overview': 'वित्तीय अवलोकन',
+      'dashboard.accounts': 'मेरे खाते',
+      'dashboard.transactions': 'हाल की लेनदेन',
+      'dashboard.notifications': 'सूचनाएं',
+      'dashboard.settings': 'सेटिंग्स',
+      'dashboard.logout': 'लॉगआउट',
+      
       // Hero Section
       'hero.title': 'एक जगह आपका संपूर्ण वित्तीय डैशबोर्ड',
       'hero.subtitle': 'Fin360 सुरक्षित रूप से आपके बैंक खातों, ऋणों, निवेशों और बीमा पॉलिसियों से जुड़ता है ताकि आप अपनी वित्तीय स्थिति को सभी भारतीय भाषाओं में देख सकें।',
@@ -207,7 +258,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     mr: {
       'nav.features': 'वैशिष्ट्ये',
       'nav.login': 'लॉगिन',
-      'hero.title': 'एकाच ठिकाणी तुमचा संपूर्ण आर्थिक डॅशबोर्ड',
+      'hero.title': 'एकाच ठिकाणी तुमचा संपूर्ण आर्थिक डॅशबॉर्ड',
       'hero.downloadApp': 'अॅप डाउनलोड करा',
       'cta.createAccount': 'विनामूल्य खाते तयार करा',
       'footer.rights': '© 2023 Fin360. सर्व हक्क राखीव.'
@@ -240,7 +291,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       'nav.features': 'ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ',
       'nav.login': 'ਲੌਗਇਨ',
       'hero.title': 'ਇੱਕ ਜਗ੍ਹਾ ਤੁਹਾਡਾ ਸੰਪੂਰਨ ਵਿੱਤੀ ਡੈਸ਼ਬੋਰਡ',
-      'hero.downloadApp': 'ਐਪ ਡਾਊਨਲੋਡ ਕਰੋ',
+      'hero.downloadApp': 'ਐਪ ࡌਨਲੋਡ ਕਰੋ',
       'cta.createAccount': 'ਮੁਫਤ ਖਾਤਾ ਬਣਾਓ',
       'footer.rights': '© 2023 Fin360. ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।'
     }
