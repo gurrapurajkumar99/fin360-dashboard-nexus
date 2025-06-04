@@ -5,9 +5,10 @@ import { HeroSection } from '@/components/homepage/HeroSection';
 import { FeaturesSection } from '@/components/homepage/FeaturesSection';
 import { AccountAggregatorSection } from '@/components/homepage/AccountAggregatorSection';
 import { ProductsSection } from '@/components/homepage/ProductsSection';
-import { InvestorSection } from '@/components/homepage/InvestorSection';
+import { ProblemSolutionSection } from '@/components/homepage/ProblemSolutionSection';
 import { TestimonialsSection } from '@/components/homepage/TestimonialsSection';
 import { TeamSection } from '@/components/homepage/TeamSection';
+import { BlogSection } from '@/components/homepage/BlogSection';
 import { BackersSection } from '@/components/homepage/BackersSection';
 import { CTASection } from '@/components/homepage/CTASection';
 import { Footer } from '@/components/homepage/Footer';
@@ -20,9 +21,10 @@ export const Homepage = () => {
       <FeaturesSection />
       <AccountAggregatorSection />
       <ProductsSection />
-      <InvestorSection />
+      <ProblemSolutionSection />
       <TestimonialsSection />
       <TeamSection />
+      <BlogSection />
       <BackersSection />
       <CTASection />
       <Footer />
