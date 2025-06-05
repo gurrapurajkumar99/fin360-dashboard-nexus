@@ -16,15 +16,15 @@ export const HeroSection = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <Badge className="mb-6 px-4 py-2 bg-orange-100 text-orange-800 text-sm font-medium">
-              {t('hero.tagline')}
+              {String(t('hero.tagline'))}
             </Badge>
             
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              {t('hero.title')}
+              {String(t('hero.title'))}
             </h1>
             
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-              {t('hero.subtitle')}
+              {String(t('hero.subtitle'))}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -33,7 +33,7 @@ export const HeroSection = () => {
                 className="bg-gradient-to-r from-orange-500 to-green-600 text-white hover:from-orange-600 hover:to-green-700 px-8 py-3 text-lg"
                 onClick={() => navigate('/register')}
               >
-                {t('hero.cta.beta')}
+                {String(t('hero.cta.beta'))}
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
@@ -41,14 +41,14 @@ export const HeroSection = () => {
                 variant="outline" 
                 className="border-2 border-gray-300 px-8 py-3 text-lg hover:bg-gray-50"
               >
-                {t('hero.cta.explore')}
+                {String(t('hero.cta.explore'))}
               </Button>
             </div>
 
             <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-gray-600 mb-16">
               <span className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                {t('hero.security')}
+                {String(t('hero.security'))}
               </span>
             </div>
           </div>
@@ -59,7 +59,7 @@ export const HeroSection = () => {
               <div className="relative">
                 <img 
                   src="/lovable-uploads/c2748477-6c90-4e22-b7c0-3569eed06a6f.png" 
-                  alt={t('hero.founder')}
+                  alt={String(t('hero.founder'))}
                   className="w-32 h-32 rounded-2xl shadow-lg object-cover"
                 />
                 <div className="absolute -bottom-2 -right-2 bg-orange-500 text-white p-2 rounded-xl">
@@ -67,9 +67,9 @@ export const HeroSection = () => {
                 </div>
               </div>
               <div className="text-center md:text-left">
-                <h3 className="text-xl font-bold text-gray-800 mb-2">{t('hero.founder')}</h3>
-                <p className="text-orange-600 font-semibold mb-3">{t('hero.founderTitle')}</p>
-                <p className="text-gray-600">{t('hero.founderDesc')}</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">{String(t('hero.founder'))}</h3>
+                <p className="text-orange-600 font-semibold mb-3">{String(t('hero.founderTitle'))}</p>
+                <p className="text-gray-600">{String(t('hero.founderDesc'))}</p>
               </div>
             </div>
           </div>
@@ -78,21 +78,21 @@ export const HeroSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center p-6 bg-white/60 rounded-xl backdrop-blur-sm">
               <div className="text-3xl md:text-4xl font-bold text-orange-600 mb-2">
-                {t('hero.stats.users')}
+                {String(t('hero.stats.users'))}
               </div>
-              <div className="text-gray-600 font-medium">{t('hero.stats.usersLabel')}</div>
+              <div className="text-gray-600 font-medium">{String(t('hero.stats.usersLabel'))}</div>
             </div>
             <div className="text-center p-6 bg-white/60 rounded-xl backdrop-blur-sm">
               <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">
-                {t('hero.stats.market')}
+                {String(t('hero.stats.market'))}
               </div>
-              <div className="text-gray-600 font-medium">{t('hero.stats.marketLabel')}</div>
+              <div className="text-gray-600 font-medium">{String(t('hero.stats.marketLabel'))}</div>
             </div>
             <div className="text-center p-6 bg-white/60 rounded-xl backdrop-blur-sm">
               <div className="text-3xl md:text-4xl font-bold text-blue-600 mb-2">
-                {t('hero.stats.languages')}
+                {String(t('hero.stats.languages'))}
               </div>
-              <div className="text-gray-600 font-medium">{t('hero.stats.languagesLabel')}</div>
+              <div className="text-gray-600 font-medium">{String(t('hero.stats.languagesLabel'))}</div>
             </div>
           </div>
         </div>

@@ -768,7 +768,7 @@ const translations = {
       date: 'तारीख'
     }
   },
-
+  
   // ... Add all other languages with similar comprehensive translations
   ta: {
     nav: {
@@ -901,7 +901,13 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       value = value?.[k];
     }
     
-    return value || key;
+    // Ensure we always return a string, never an object
+    if (typeof value === 'object' && value !== null) {
+      console.warn(`Translation key "${key}" returned an object:`, value);
+      return key; // Return the key itself as fallback
+    }
+    
+    return typeof value === 'string' ? value : key;
   };
 
   return (
