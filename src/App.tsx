@@ -16,6 +16,7 @@ import { InvestmentsPage } from "./pages/InvestmentsPage";
 import { InsurancePage } from "./pages/InsurancePage";
 import { AccountsPage } from "./pages/AccountsPage";
 import { TaxPage } from "./pages/TaxPage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { RewardsPage } from "./pages/RewardsPage";
 import { SupportPage } from "./pages/SupportPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -42,6 +43,7 @@ const App = () => (
             <Route path="/insurance" element={<InsurancePage />} />
             <Route path="/accounts" element={<AccountsPage />} />
             <Route path="/tax" element={<TaxPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
             <Route path="/rewards" element={<RewardsPage />} />
             <Route path="/support" element={<SupportPage />} />
             <Route path="/settings" element={<SettingsPage />} />
