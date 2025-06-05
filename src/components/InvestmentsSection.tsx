@@ -1,40 +1,40 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown, IndianRupee } from "lucide-react";
 
 export const InvestmentsSection = () => {
   const investments = [
     {
       symbol: "AAPL",
       name: "Apple Inc.",
-      value: "$15,240.50",
+      value: "₹15,24,050",
       change: "+2.34%",
-      changeAmount: "+$345.20",
+      changeAmount: "+₹34,520",
       trend: "up"
     },
     {
       symbol: "MSFT",
       name: "Microsoft Corp.",
-      value: "$12,680.30",
+      value: "₹12,68,030",
       change: "+1.85%",
-      changeAmount: "+$230.80",
+      changeAmount: "+₹23,080",
       trend: "up"
     },
     {
       symbol: "TSLA",
       name: "Tesla Inc.",
-      value: "$8,450.75",
+      value: "₹8,45,075",
       change: "-0.95%",
-      changeAmount: "-$81.20",
+      changeAmount: "-₹8,120",
       trend: "down"
     },
     {
       symbol: "SPY",
       name: "S&P 500 ETF",
-      value: "$25,340.20",
+      value: "₹25,34,020",
       change: "+1.12%",
-      changeAmount: "+$281.45",
+      changeAmount: "+₹28,145",
       trend: "up"
     }
   ];
@@ -64,7 +64,9 @@ export const InvestmentsSection = () => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-slate-800">{investment.value}</p>
+                  <p className="font-bold text-slate-800 flex items-center">
+                    {investment.value}
+                  </p>
                   <div className="flex items-center gap-1">
                     <Badge 
                       variant={isPositive ? "default" : "secondary"}

@@ -19,8 +19,10 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export const DocumentsPage = () => {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -98,11 +100,11 @@ export const DocumentsPage = () => {
   ];
 
   const categories = [
-    { id: 'all', name: 'All Documents', count: documents.length },
-    { id: 'identity', name: 'Identity Documents', count: documents.filter(d => d.category === 'identity').length },
-    { id: 'insurance', name: 'Insurance', count: documents.filter(d => d.category === 'insurance').length },
-    { id: 'loans', name: 'Loans', count: documents.filter(d => d.category === 'loans').length },
-    { id: 'banking', name: 'Banking', count: documents.filter(d => d.category === 'banking').length }
+    { id: 'all', name: t('documents.allDocuments'), count: documents.length },
+    { id: 'identity', name: t('documents.identity'), count: documents.filter(d => d.category === 'identity').length },
+    { id: 'insurance', name: t('dashboard.insurance'), count: documents.filter(d => d.category === 'insurance').length },
+    { id: 'loans', name: t('dashboard.loans'), count: documents.filter(d => d.category === 'loans').length },
+    { id: 'banking', name: t('documents.banking'), count: documents.filter(d => d.category === 'banking').length }
   ];
 
   const filteredDocuments = documents.filter(doc => {
@@ -120,8 +122,8 @@ export const DocumentsPage = () => {
           
           <div className="p-6">
             <div className="mb-6">
-              <h1 className="text-3xl font-bold text-gray-800">Documents</h1>
-              <p className="text-gray-600">Store and manage all your important documents securely</p>
+              <h1 className="text-3xl font-bold text-gray-800">{t('documents.title')}</h1>
+              <p className="text-gray-600">{t('documents.subtitle')}</p>
             </div>
 
             {/* Upload Section */}
@@ -129,13 +131,13 @@ export const DocumentsPage = () => {
               <CardContent className="p-6">
                 <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
                   <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2">Upload New Document</h3>
-                  <p className="text-gray-600 mb-4">Drag and drop files here or click to browse</p>
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2">{t('documents.upload')}</h3>
+                  <p className="text-gray-600 mb-4">{t('documents.uploadDesc')}</p>
                   <Button className="bg-orange-500 hover:bg-orange-600">
-                    Choose Files
+                    {t('documents.chooseFiles')}
                   </Button>
                   <p className="text-xs text-gray-500 mt-2">
-                    Supported formats: PDF, JPG, PNG (Max 10MB)
+                    {t('documents.supportedFormats')}
                   </p>
                 </div>
               </CardContent>
@@ -147,7 +149,7 @@ export const DocumentsPage = () => {
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
-                    placeholder="Search documents..."
+                    placeholder={t('documents.search')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="pl-10"
@@ -191,23 +193,23 @@ export const DocumentsPage = () => {
                         </div>
                         {doc.verified && (
                           <Badge className="bg-green-100 text-green-700">
-                            Verified
+                            {t('documents.verified')}
                           </Badge>
                         )}
                       </div>
 
                       <div className="text-sm text-gray-600 mb-4">
-                        Uploaded on {new Date(doc.uploadDate).toLocaleDateString()}
+                        {t('documents.uploadedOn')} {new Date(doc.uploadDate).toLocaleDateString()}
                       </div>
 
                       <div className="flex gap-2">
                         <Button variant="outline" size="sm" className="flex-1">
                           <Eye className="h-4 w-4 mr-1" />
-                          View
+                          {t('documents.view')}
                         </Button>
                         <Button variant="outline" size="sm" className="flex-1">
                           <Download className="h-4 w-4 mr-1" />
-                          Download
+                          {t('documents.download')}
                         </Button>
                         <Button variant="outline" size="sm">
                           <Trash2 className="h-4 w-4" />
@@ -222,8 +224,8 @@ export const DocumentsPage = () => {
             {filteredDocuments.length === 0 && (
               <div className="text-center py-12">
                 <FileText className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">No documents found</h3>
-                <p className="text-gray-600">Try adjusting your search or upload new documents</p>
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">{t('documents.noDocuments')}</h3>
+                <p className="text-gray-600">{t('documents.adjustSearch')}</p>
               </div>
             )}
           </div>

@@ -12,17 +12,20 @@ import {
   Calendar,
   Plus,
   Eye,
-  Zap
+  Zap,
+  IndianRupee
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export const InsurancePage = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('policies');
 
   const insurancePolicies = [
     {
-      type: 'Term Life Insurance',
+      type: t('insurance.termLife'),
       provider: 'HDFC Life - Click 2 Protect',
       coverage: '₹1,00,00,000',
       premium: '₹18,500/year',
@@ -30,7 +33,7 @@ export const InsurancePage = () => {
       icon: Shield
     },
     {
-      type: 'Health Insurance',
+      type: t('insurance.health'),
       provider: 'Star Health - Family Floater',
       coverage: '₹10,00,000',
       premium: '₹25,000/year',
@@ -38,7 +41,7 @@ export const InsurancePage = () => {
       icon: Heart
     },
     {
-      type: 'Car Insurance',
+      type: t('insurance.car'),
       provider: 'ICICI Lombard - Comprehensive',
       coverage: '₹8,00,000',
       premium: '₹12,000/year',
@@ -93,8 +96,8 @@ export const InsurancePage = () => {
           
           <div className="p-6">
             <div className="mb-6">
-              <h1 className="text-3xl font-bold text-gray-800">Insurance Coverage</h1>
-              <p className="text-gray-600">Your active insurance policies</p>
+              <h1 className="text-3xl font-bold text-gray-800">{t('insurance.title')}</h1>
+              <p className="text-gray-600">{t('insurance.subtitle')}</p>
             </div>
 
             {/* Tabs */}
@@ -103,19 +106,19 @@ export const InsurancePage = () => {
                 variant={activeTab === 'policies' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('policies')}
               >
-                Active Policies
+                {t('insurance.activePolicies')}
               </Button>
               <Button
                 variant={activeTab === 'recommendations' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('recommendations')}
               >
-                Recommendations
+                {t('insurance.recommendations')}
               </Button>
               <Button
                 variant={activeTab === 'claims' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('claims')}
               >
-                Claims History
+                {t('insurance.claimsHistory')}
               </Button>
             </div>
 
@@ -139,16 +142,16 @@ export const InsurancePage = () => {
                               </div>
                             </div>
                             <div className="text-right">
-                              <p className="font-semibold text-gray-800">{policy.coverage}</p>
-                              <p className="text-sm text-gray-600">{policy.premium}</p>
+                              <p className="font-semibold text-gray-800">{t('insurance.coverage')}: {policy.coverage}</p>
+                              <p className="text-sm text-gray-600">{t('insurance.premium')}: {policy.premium}</p>
                               <div className="flex items-center gap-2 mt-2">
                                 <Calendar className="h-4 w-4 text-orange-600" />
-                                <span className="text-sm text-gray-600">{policy.renewalDate}</span>
+                                <span className="text-sm text-gray-600">{t('insurance.renewalDate')}: {policy.renewalDate}</span>
                               </div>
                             </div>
                             <Button variant="outline" size="sm">
                               <Eye className="h-4 w-4 mr-1" />
-                              View
+                              {t('common.view')}
                             </Button>
                           </div>
                         </CardContent>
@@ -159,7 +162,7 @@ export const InsurancePage = () => {
 
                 <Button className="w-full bg-orange-500 hover:bg-orange-600">
                   <Plus className="h-4 w-4 mr-2" />
-                  Add New Policy
+                  {t('insurance.addPolicy')}
                 </Button>
               </div>
             )}
@@ -170,7 +173,7 @@ export const InsurancePage = () => {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <Zap className="h-5 w-5 text-yellow-500" />
-                      Insurance Coverage Analysis
+                      {t('insurance.analysis')}
                     </CardTitle>
                     <p className="text-gray-600">Recommendations based on your profile</p>
                   </CardHeader>
@@ -189,7 +192,7 @@ export const InsurancePage = () => {
                           </Badge>
                         </div>
                         <Button variant="outline" size="sm" className="mt-3">
-                          Explore Options
+                          {t('insurance.exploreOptions')}
                         </Button>
                       </div>
                     ))}
@@ -202,7 +205,7 @@ export const InsurancePage = () => {
               <div className="space-y-6">
                 <Card className="bg-white shadow-md">
                   <CardHeader>
-                    <CardTitle>Claims History</CardTitle>
+                    <CardTitle>{t('insurance.claimsHistory')}</CardTitle>
                     <p className="text-gray-600">Your recent insurance claims</p>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -226,7 +229,7 @@ export const InsurancePage = () => {
                       </div>
                     ))}
                     <Button variant="outline" className="w-full">
-                      View All Claims
+                      {t('insurance.viewAllClaims')}
                     </Button>
                   </CardContent>
                 </Card>

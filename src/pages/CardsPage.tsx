@@ -102,8 +102,8 @@ export const CardsPage = () => {
           
           <div className="p-6">
             <div className="mb-6">
-              <h1 className="text-3xl font-bold text-gray-800">Cards</h1>
-              <p className="text-gray-600">Manage your credit and debit cards</p>
+              <h1 className="text-3xl font-bold text-gray-800">{t('cards.title')}</h1>
+              <p className="text-gray-600">{t('cards.subtitle')}</p>
             </div>
 
             {/* Tabs */}
@@ -114,19 +114,19 @@ export const CardsPage = () => {
                 className="flex items-center gap-2"
               >
                 <CreditCard className="h-4 w-4" />
-                All Cards
+                {t('cards.allCards')}
               </Button>
               <Button
                 variant={activeTab === 'transactions' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('transactions')}
               >
-                Transactions
+                {t('cards.transactions')}
               </Button>
               <Button
                 variant={activeTab === 'rewards' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('rewards')}
               >
-                Rewards
+                {t('cards.rewards')}
               </Button>
             </div>
 
@@ -134,7 +134,7 @@ export const CardsPage = () => {
               <div className="space-y-6">
                 {/* Credit Cards */}
                 <div>
-                  <h2 className="text-xl font-semibold mb-4">Credit Cards</h2>
+                  <h2 className="text-xl font-semibold mb-4">{t('cards.creditCards')}</h2>
                   <div className="grid gap-6">
                     {creditCards.map((card) => (
                       <Card key={card.id} className="overflow-hidden">
@@ -168,34 +168,43 @@ export const CardsPage = () => {
                             <div className="ml-6 flex-1">
                               <div className="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                  <p className="text-sm text-gray-600">Credit Limit</p>
-                                  <p className="font-semibold">₹{(card.limit / 100000).toFixed(1)}L</p>
+                                  <p className="text-sm text-gray-600">{t('cards.creditLimit')}</p>
+                                  <p className="font-semibold flex items-center">
+                                    <IndianRupee className="h-4 w-4" />
+                                    {(card.limit / 100000).toFixed(1)}L
+                                  </p>
                                 </div>
                                 <div>
-                                  <p className="text-sm text-gray-600">Available Limit</p>
-                                  <p className="font-semibold text-green-600">₹{(card.availableLimit / 100000).toFixed(1)}L</p>
+                                  <p className="text-sm text-gray-600">{t('cards.availableLimit')}</p>
+                                  <p className="font-semibold text-green-600 flex items-center">
+                                    <IndianRupee className="h-4 w-4" />
+                                    {(card.availableLimit / 100000).toFixed(1)}L
+                                  </p>
                                 </div>
                                 <div>
-                                  <p className="text-sm text-gray-600">Total Due</p>
-                                  <p className="font-semibold text-red-600">₹{card.totalDue.toLocaleString()}</p>
+                                  <p className="text-sm text-gray-600">{t('cards.totalDue')}</p>
+                                  <p className="font-semibold text-red-600 flex items-center">
+                                    <IndianRupee className="h-4 w-4" />
+                                    {card.totalDue.toLocaleString()}
+                                  </p>
                                 </div>
                                 <div>
-                                  <p className="text-sm text-gray-600">Reward Points</p>
+                                  <p className="text-sm text-gray-600">{t('cards.rewardPoints')}</p>
                                   <p className="font-semibold text-blue-600">{card.rewardPoints.toLocaleString()}</p>
                                 </div>
                               </div>
                               
                               <div className="mb-4">
                                 <div className="flex justify-between text-sm mb-2">
-                                  <span>Credit Utilization</span>
+                                  <span>{t('cards.utilization')}</span>
                                   <span>{Math.round((card.used / card.limit) * 100)}%</span>
                                 </div>
                                 <Progress value={(card.used / card.limit) * 100} className="h-2" />
                               </div>
                               
                               <div className="flex gap-2">
-                                <Button variant="outline" size="sm">Pay Bill</Button>
-                                <Button variant="outline" size="sm">View Statement</Button>
+                                <Button variant="outline" size="sm">{t('cards.payBill')}</Button>
+                                <Button variant="outline" size="sm">{t('cards.viewStatement')}</Button>
                               </div>
                             </div>
                           </div>
@@ -207,7 +216,7 @@ export const CardsPage = () => {
 
                 {/* Debit Cards */}
                 <div>
-                  <h2 className="text-xl font-semibold mb-4">Debit Cards</h2>
+                  <h2 className="text-xl font-semibold mb-4">{t('cards.debitCards')}</h2>
                   <div className="grid gap-6">
                     {debitCards.map((card) => (
                       <Card key={card.id} className="overflow-hidden">
@@ -241,18 +250,24 @@ export const CardsPage = () => {
                             <div className="ml-6 flex-1">
                               <div className="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                  <p className="text-sm text-gray-600">Account Balance</p>
-                                  <p className="font-semibold">₹{(card.accountBalance / 100000).toFixed(1)}L</p>
+                                  <p className="text-sm text-gray-600">{t('cards.accountBalance')}</p>
+                                  <p className="font-semibold flex items-center">
+                                    <IndianRupee className="h-4 w-4" />
+                                    {(card.accountBalance / 100000).toFixed(1)}L
+                                  </p>
                                 </div>
                                 <div>
-                                  <p className="text-sm text-gray-600">Monthly Spend</p>
-                                  <p className="font-semibold">₹{card.monthlySpend.toLocaleString()}</p>
+                                  <p className="text-sm text-gray-600">{t('cards.monthlySpend')}</p>
+                                  <p className="font-semibold flex items-center">
+                                    <IndianRupee className="h-4 w-4" />
+                                    {card.monthlySpend.toLocaleString()}
+                                  </p>
                                 </div>
                               </div>
                               
                               <div className="flex gap-2">
-                                <Button variant="outline" size="sm">Block Card</Button>
-                                <Button variant="outline" size="sm">View Transactions</Button>
+                                <Button variant="outline" size="sm">{t('cards.blockCard')}</Button>
+                                <Button variant="outline" size="sm">{t('cards.viewTransactions')}</Button>
                               </div>
                             </div>
                           </div>
@@ -265,10 +280,10 @@ export const CardsPage = () => {
                 <Card className="border-dashed border-2 border-gray-300">
                   <CardContent className="p-8 text-center">
                     <Plus className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">Add New Card</h3>
+                    <h3 className="text-lg font-semibold mb-2">{t('cards.addCard')}</h3>
                     <p className="text-gray-600 mb-4">Connect your credit or debit cards to track spending</p>
                     <Button className="bg-orange-500 hover:bg-orange-600">
-                      Add Card
+                      {t('cards.addCard')}
                     </Button>
                   </CardContent>
                 </Card>
@@ -286,7 +301,9 @@ export const CardsPage = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="text-3xl font-bold text-blue-600 mb-2">21,250 Points</div>
-                    <p className="text-gray-600">≈ ₹8,500 value</p>
+                    <p className="text-gray-600 flex items-center">
+                      ≈ <IndianRupee className="h-4 w-4 ml-1 mr-1" />8,500 value
+                    </p>
                   </CardContent>
                 </Card>
               </div>

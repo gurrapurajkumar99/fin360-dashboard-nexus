@@ -1,21 +1,21 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, TrendingDown, DollarSign, CreditCard, PiggyBank, Target } from "lucide-react";
+import { TrendingUp, TrendingDown, IndianRupee, CreditCard, PiggyBank, Target } from "lucide-react";
 
 export const DashboardOverview = () => {
   const metrics = [
     {
       title: "Net Worth",
-      value: "$127,846",
+      value: "₹12,78,460",
       change: "+8.3%",
       trend: "up",
-      icon: DollarSign,
+      icon: IndianRupee,
       color: "emerald"
     },
     {
       title: "Total Balance",
-      value: "$45,230",
+      value: "₹4,52,300",
       change: "+2.1%",
       trend: "up",
       icon: CreditCard,
@@ -23,7 +23,7 @@ export const DashboardOverview = () => {
     },
     {
       title: "Monthly Savings",
-      value: "$3,450",
+      value: "₹34,500",
       change: "+12.5%",
       trend: "up",
       icon: PiggyBank,
