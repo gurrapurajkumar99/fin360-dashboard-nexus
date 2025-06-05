@@ -80,10 +80,10 @@ export const FeaturesSection = () => {
                       <Icon className={`h-6 w-6 text-${feature.color}-600`} />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-800 mb-3">
-                      {feature.title}
+                      {String(feature.title)}
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
-                      {feature.description}
+                      {String(feature.description)}
                     </p>
                   </CardContent>
                 </Card>
