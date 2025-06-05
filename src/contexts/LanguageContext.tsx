@@ -90,7 +90,20 @@ const translations = {
       supportedLanguages: 'Supported Languages'
     },
 
-    // Account Aggregator
+    // Account Aggregator - Fixed missing translations
+    aa: {
+      title: 'Track All Your Bank Accounts with Account Aggregator',
+      subtitle: "Fin360 uses India's Account Aggregator framework to securely connect to all your bank accounts with your permission.",
+      feature1: 'View all your bank accounts in one place',
+      feature2: 'Track spending patterns across accounts',
+      feature3: 'Get insights on your cash flow',
+      feature4: 'Set up alerts for low balances',
+      feature5: 'Your data is never stored on our servers',
+      connect: 'Connect Your Accounts',
+      trusted: 'Trusted by 1M+ Indians'
+    },
+
+    // Account Aggregator (alternative key structure)
     accountAggregator: {
       title: 'Track All Your Bank Accounts with Account Aggregator',
       subtitle: "Fin360 uses India's Account Aggregator framework to securely connect to all your bank accounts with your permission.",
@@ -213,7 +226,7 @@ const translations = {
       }
     },
 
-    // Team
+    // Team - Fixed missing translations
     team: {
       title: 'Meet the Founder',
       subtitle: 'Driven by a vision to democratize financial services for every Indian, regardless of their language or location.',
@@ -223,7 +236,10 @@ const translations = {
         desc: 'Passionate about building technology solutions that solve real problems for millions of Indians. With a vision to make financial services accessible to every Indian in their preferred language.',
         quote: '"My mission is to empower 500M+ Indians with financial freedom through technology that speaks their language."',
         mission: 'Building the future of financial inclusion in India'
-      }
+      },
+      founderTitle: 'CEO & Founder',
+      founderDescription: 'Passionate about building technology solutions that solve real problems for millions of Indians. With a vision to make financial services accessible to every Indian in their preferred language.',
+      founderVision: 'Building the future of financial inclusion in India'
     },
 
     // Blog
@@ -434,203 +450,20 @@ const translations = {
       security: 'RBI अनुपालित • बैंक-ग्रेड सुरक्षा • ISO 27001 प्रमाणित'
     },
 
-    // Features
-    features: {
-      title: 'Fin360 क्यों चुनें?',
-      subtitle: 'हमारा प्लेटफॉर्म भारतीय उपयोगकर्ताओं के लिए विशेष रूप से डिज़ाइन की गई अनूठी विशेषताएं प्रदान करता है',
-      panIntegration: {
-        title: 'PAN-आधारित एकीकरण',
-        desc: 'केवल अपने PAN नंबर का उपयोग करके अपने सभी ऋणों और बीमा पॉलिसियों को ट्रैक करें, कोई मैन्युअल एंट्री आवश्यक नहीं।'
-      },
-      creditReport: {
-        title: 'निःशुल्क वार्षिक क्रेडिट रिपोर्ट',
-        desc: 'विस्तृत विश्लेषण और सुधार युक्तियों के साथ साल में एक बार अपनी पूर्ण क्रेडिट रिपोर्ट निःशुल्क प्राप्त करें।'
-      },
-      aiRecommendations: {
-        title: 'AI-संचालित सिफारिशें',
-        desc: 'अपने खर्च के पैटर्न और क्रेडिट प्रोफ़ाइल के आधार पर व्यक्तिगत वित्तीय उत्पाद सिफारिशें प्राप्त करें।'
-      },
-      healthScore: {
-        title: 'वित्तीय स्वास्थ्य स्कोर',
-        desc: 'अपनी संपत्ति, देनदारियों और खर्च की आदतों के आधार पर अपना व्यक्तिगत वित्तीय स्वास्थ्य स्कोर प्राप्त करें।'
-      },
-      languageSupport: {
-        title: 'क्षेत्रीय भाषा समर्थन',
-        desc: 'हिंदी, तमिल, तेलुगु, बंगाली, मराठी और अन्य सहित 10+ भारतीय भाषाओं में Fin360 का उपयोग करें।'
-      },
-      investmentAggregator: {
-        title: 'निवेश एग्रीगेटर',
-        desc: 'एक स्थान पर सभी निवेशों को ट्रैक करने के लिए अपने Groww, Zerodha, Angel Broking और Upstox खातों को कनेक्ट करें।'
-      }
-    },
-
-    // Multilingual Section
-    multilingual: {
-      title: 'बहुभाषी समर्थन',
-      subtitle: '10+ भारतीय भाषाओं में सुलभ',
-      description: 'पूर्ण अनुवाद समर्थन के साथ अपनी पसंदीदा भाषा में Fin360 का अनुभव करें',
-      supportedLanguages: 'समर्थित भाषाएं'
-    },
-
     // Account Aggregator
-    accountAggregator: {
+    aa: {
       title: 'खाता एग्रीगेटर के साथ अपने सभी बैंक खातों को ट्रैक करें',
       subtitle: "Fin360 आपकी अनुमति के साथ आपके सभी बैंक खातों से सुरक्षित रूप से कनेक्ट करने के लिए भारत के खाता एग्रीगेटर फ्रेमवर्क का उपयोग करता है।",
-      features: [
-        'एक स्थान पर अपने सभी बैंक खाते देखें',
-        'खातों में खर्च के पैटर्न को ट्रैक करें',
-        'अपने नकदी प्रवाह पर अंतर्दृष्टि प्राप्त करें',
-        'कम शेष राशि के लिए अलर्ट सेट करें',
-        'आपका डेटा कभी भी हमारे सर्वर पर संग्रहीत नहीं होता'
-      ],
-      cta: 'अपने खाते कनेक्ट करें',
-      trustedBy: '1M+ भारतीयों द्वारा भरोसा',
-      connectedBanks: 'कनेक्टेड बैंक',
-      totalBalance: 'बैंकों में कुल शेष राशि',
-      rbiApproved: 'RBI अनुमोदित'
+      feature1: 'एक स्थान पर अपने सभी बैंक खाते देखें',
+      feature2: 'खातों में खर्च के पैटर्न को ट्रैक करें',
+      feature3: 'अपने नकदी प्रवाह पर अंतर्दृष्टि प्राप्त करें',
+      feature4: 'कम शेष राशि के लिए अलर्ट सेट करें',
+      feature5: 'आपका डेटा कभी भी हमारे सर्वर पर संग्रहीत नहीं होता',
+      connect: 'अपने खाते कनेक्ट करें',
+      trusted: '1M+ भारतीयों द्वारा भरोसा'
     },
 
-    // Products Section
-    products: {
-      title: 'व्यक्तिगत वित्तीय उत्पाद',
-      subtitle: 'आपकी प्रोफ़ाइल के अनुकूल वित्तीय उत्पादों के लिए AI-संचालित सिफारिशें प्राप्त करें',
-      creditCards: {
-        title: 'क्रेडिट कार्ड',
-        desc: 'अपने खर्च के पैटर्न और क्रेडिट स्कोर के आधार पर सबसे अच्छे क्रेडिट कार्ड खोजें।'
-      },
-      loans: {
-        title: 'व्यक्तिगत और गृह ऋण',
-        desc: 'अपनी प्रोफ़ाइल के आधार पर पूर्व-अनुमोदित सीमा के साथ ऋण ऑफर की तुलना करें।'
-      },
-      insurance: {
-        title: 'बीमा पॉलिसियां',
-        desc: 'अपने जीवन, स्वास्थ्य और संपत्ति के लिए सही बीमा कवरेज खोजें।'
-      },
-      investments: {
-        title: 'निवेश विकल्प',
-        desc: 'म्यूचुअल फंड, स्टॉक और अन्य निवेश अवसरों की खोज करें।'
-      },
-      viewRecommendations: 'सिफारिशें देखें'
-    },
-
-    // Problem Solution
-    problemSolution: {
-      title: "हम जो समस्या हल कर रहे हैं",
-      subtitle: "लाखों भारतीय खंडित सिस्टम और भाषा बाधाओं के कारण वित्तीय प्रबंधन के साथ संघर्ष करते हैं। यहाँ बताया गया है कि हम इसे कैसे बदल रहे हैं।",
-      challenges: {
-        title: 'वर्तमान चुनौतियां',
-        scattered: {
-          title: 'बिखरा हुआ वित्तीय डेटा',
-          desc: 'भारतीयों के पास कई बैंकों, निवेशों और बीमा प्लेटफॉर्म में खाते हैं जिनका कोई एकीकृत दृश्य नहीं है।'
-        },
-        language: {
-          title: 'भाषा बाधाएं',
-          desc: 'अधिकांश वित्तीय ऐप्स अंग्रेजी में हैं, जो लाखों क्षेत्रीय भाषा उपयोगकर्ताओं को बाहर करते हैं।'
-        },
-        planning: {
-          title: 'खराब वित्तीय नियोजन',
-          desc: 'व्यक्तिगत अंतर्दृष्टि की कमी खराब वित्तीय निर्णयों और छूटे हुए अवसरों की ओर ले जाती है।'
-        }
-      },
-      impact: {
-        title: 'भारतीय परिवारों पर वास्तविक प्रभाव',
-        emergency: 'के पास कोई आपातकालीन फंड नहीं है',
-        investments: 'निवेश को समझते हैं',
-        lending: 'अनौपचारिक उधार पर निर्भर हैं',
-        debt: 'घरेलू ऋण में वृद्धि'
-      },
-      solutions: {
-        title: 'हमारे समाधान',
-        unified: {
-          title: 'एकीकृत वित्तीय डैशबोर्ड',
-          desc: 'वास्तविक समय अपडेट के साथ एक सुरक्षित, उपयोग में आसान प्लेटफॉर्म में अपने सभी वित्तीय खातों को कनेक्ट करें।'
-        },
-        security: {
-          title: 'बैंक-ग्रेड सुरक्षा',
-          desc: 'उन्नत एन्क्रिप्शन, सहमति प्रबंधन और डेटा सुरक्षा के साथ RBI-अनुपालित सुरक्षा।'
-        },
-        ai: {
-          title: 'AI-संचालित अंतर्दृष्टि',
-          desc: 'आपकी भाषा में कृत्रिम बुद्धिमत्ता द्वारा संचालित व्यक्तिगत सिफारिशें और वित्तीय नियोजन।'
-        }
-      },
-      howItWorks: {
-        title: 'Fin360 आपके वित्तीय जीवन को कैसे बदलता है',
-        connect: {
-          title: 'सभी खाते कनेक्ट करें',
-          desc: "RBI के खाता एग्रीगेटर फ्रेमवर्क का उपयोग करके एक ऐप में बैंकों, निवेशों, बीमा और ऋणों को सुरक्षित रूप से लिंक करें।"
-        },
-        analyze: {
-          title: 'AI विश्लेषण',
-          desc: 'हमारी AI आपके वित्तीय डेटा का विश्लेषण करती है ताकि आपकी पसंदीदा भाषा में व्यक्तिगत अंतर्दृष्टि और सिफारिशें प्रदान कर सके।'
-        },
-        decide: {
-          title: 'स्मार्ट निर्णय',
-          desc: 'अपनी वित्तीय प्रोफ़ाइल के आधार पर तैयार उत्पाद सिफारिशें, बजट अलर्ट और निवेश अवसर प्राप्त करें।'
-        }
-      }
-    },
-
-    // Dashboard
-    dashboard: {
-      welcome: 'स्वागत है',
-      investments: 'निवेश',
-      loans: 'ऋण',
-      cards: 'कार्ड',
-      insurance: 'बीमा',
-      documents: 'दस्तावेज़',
-      accounts: 'खाते',
-      tax: 'कर',
-      reports: 'रिपोर्ट्स',
-      rewards: 'पुरस्कार',
-      support: 'सहायता',
-      settings: 'सेटिंग्स',
-      logout: 'लॉगआउट',
-      export: 'निर्यात',
-      newInvestment: 'नया निवेश',
-      premiumMember: 'प्रीमियम सदस्य',
-      freeCredit: 'मुफ्त क्रेडिट रिपोर्ट',
-      creditDesc: 'विस्तृत विश्लेषण के साथ अपनी पूरी क्रेडिट रिपोर्ट प्राप्त करें',
-      viewCreditReport: 'क्रेडिट रिपोर्ट देखें'
-    },
-
-    // Common
-    common: {
-      view: 'देखें',
-      edit: 'संपादित करें',
-      delete: 'हटाएं',
-      save: 'सहेजें',
-      cancel: 'रद्द करें',
-      submit: 'जमा करें',
-      loading: 'लोड हो रहा है...',
-      error: 'त्रुटि',
-      success: 'सफलता',
-      close: 'बंद करें'
-    },
-
-    testimonials: {
-      title: 'हमारे उपयोगकर्ता क्या कहते हैं',
-      subtitle: 'उन भारतीयों की वास्तविक कहानियां जिन्होंने Fin360 के साथ अपने वित्तीय जीवन को बदल दिया',
-      testimonial1: {
-        text: "Fin360 ने मेरे वित्त प्रबंधन के तरीके को पूरी तरह से बदल दिया है। अब मैं अपने सभी निवेश, ऋण और बीमा पॉलिसियों को एक स्थान पर ट्रैक कर सकता हूं। AI सिफारिशों ने मुझे एक क्रेडिट कार्ड चुनने में मदद की जिससे मुझे वार्षिक शुल्क में ₹15,000 की बचत हुई!",
-        name: 'आदित्य शर्मा',
-        title: 'सॉफ्टवेयर इंजीनियर',
-        location: 'बैंगलोर'
-      },
-      testimonial2: {
-        text: "एक व्यक्ति के रूप में जो कई बैंक खाते और निवेश प्रबंधित करता है, Fin360 एक गेम-चेंजर रहा है। खाता एग्रीगेटर सुविधा मुझे मेरे वित्त की पूरी तस्वीर देती है, और क्षेत्रीय भाषा समर्थन का मतलब है कि मेरे माता-पिता भी इसका उपयोग कर सकते हैं!",
-        name: 'प्रिया पटेल',
-        title: 'मार्केटिंग मैनेजर',
-        location: 'मुंबई'
-      },
-      testimonial3: {
-        text: "केवल 3 महीने तक Fin360 का उपयोग करने के बाद, मुझे दो बीमा पॉलिसियों का पता चला जिनके लिए मैं भुगतान कर रहा था लेकिन जिनकी मुझे जरूरत नहीं थी। ऐप की सिफारिशों ने मुझे अपनी पॉलिसियों को समेकित करने और कवरेज में सुधार करते हुए पैसे बचाने में मदद की।",
-        name: 'अर्जुन सिंह',
-        title: 'सरकारी कर्मचारी',
-        location: 'जयपुर'
-      }
-    },
-
+    // Team
     team: {
       title: 'संस्थापक से मिलें',
       subtitle: 'प्रत्येक भारतीय के लिए वित्तीय सेवाओं का लोकतंत्रीकरण करने के दृष्टिकोण से प्रेरित, उनकी भाषा या स्थान की परवाह किए बिना।',
@@ -640,136 +473,13 @@ const translations = {
         desc: 'लाखों भारतीयों के लिए वास्तविक समस्याओं का समाधान करने वाले प्रौद्योगिकी समाधान बनाने के बारे में भावुक। प्रत्येक भारतीय के लिए उनकी पसंदीदा भाषा में वित्तीय सेवाओं को सुलभ बनाने के दृष्टिकोण के साथ।',
         quote: '"मेरा मिशन 500M+ भारतीयों को प्रौद्योगिकी के माध्यम से वित्तीय स्वतंत्रता के साथ सशक्त बनाना है जो उनकी भाषा बोलती है।"',
         mission: 'भारत में वित्तीय समावेशन का भविष्य निर्माण'
-      }
-    },
-
-    blog: {
-      title: 'अंतर्दृष्टि और ज्ञान',
-      subtitle: 'सभी के लिए वित्तीय साक्षरता',
-      description: 'बेहतर वित्तीय निर्णय लेने और यह समझने में मदद करने के लिए लेख, सुझाव और अंतर्दृष्टि खोजें कि Fin360 आपके वित्तीय जीवन को कैसे बदल सकता है।',
-      viewAll: 'सभी लेख देखें'
-    },
-
-    backers: {
-      title: "भारत की अग्रणी उद्यम पूंजी फर्मों और वित्तीय संस्थानों द्वारा समर्थित"
-    },
-
-    cta: {
-      title: 'अपने वित्तीय जीवन को बदलने के लिए तैयार हैं?',
-      subtitle: 'वित्तीय सेवाओं में क्रांति में शामिल हों। अपनी पसंदीदा भाषा में एकीकृत वित्तीय प्रबंधन की शक्ति का अनुभव करें।',
-      beta: 'बीटा समुदाय में शामिल हों',
-      explore: 'विशेषताओं का अन्वेषण करें'
-    },
-
-    footer: {
-      tagline: '500M+ भारतीयों को वित्तीय स्वतंत्रता के साथ सशक्त बनाना',
-      description: 'एक स्थान पर आपका पूरा वित्तीय डैशबोर्ड।',
-      product: 'उत्पाद',
-      company: 'कंपनी',
-      legal: 'कानूनी',
-      features: 'विशेषताएं',
-      pricing: 'मूल्य निर्धारण',
-      integrations: 'एकीकरण',
-      faq: 'अक्सर पूछे जाने वाले प्रश्न',
-      about: 'हमारे बारे में',
-      blog: 'ब्लॉग',
-      careers: 'करियर',
-      contact: 'संपर्क',
-      privacy: 'गोपनीयता नीति',
-      terms: 'सेवा की शर्तें',
-      cookies: 'कुकी नीति',
-      security: 'सुरक्षा',
-      copyright: '© 2023 Fin360। सभी अधिकार सुरक्षित।'
-    },
-
-    investments: {
-      portfolio: 'पोर्टफोलियो',
-      sip: 'SIP योजनाएं',
-      goals: 'निवेश लक्ष्य',
-      holdings: 'होल्डिंग्स',
-      performance: 'प्रदर्शन',
-      returns: 'रिटर्न',
-      allocation: 'परिसंपत्ति आवंटन'
-    },
-
-    cards: {
-      title: 'कार्ड',
-      subtitle: 'अपने सभी क्रेडिट और डेबिट कार्ड प्रबंधित करें',
-      allCards: 'सभी कार्ड',
-      transactions: 'लेन-देन',
-      rewards: 'पुरस्कार',
-      creditCards: 'क्रेडिट कार्ड',
-      debitCards: 'डेबिट कार्ड',
-      creditLimit: 'क्रेडिट सीमा',
-      availableLimit: 'उपलब्ध सीमा',
-      totalDue: 'कुल देय',
-      rewardPoints: 'रिवार्ड पॉइंट्स',
-      utilization: 'उपयोग',
-      payBill: 'बिल भुगतान',
-      viewStatement: 'स्टेटमेंट देखें',
-      accountBalance: 'खाता शेष',
-      monthlySpend: 'मासिक खर्च',
-      blockCard: 'कार्ड ब्लॉक करें',
-      viewTransactions: 'लेन-देन देखें',
-      addCard: 'कार्ड जोड़ें'
-    },
-
-    insurance: {
-      title: 'बीमा',
-      subtitle: 'अपनी बीमा पॉलिसियों और दावों का प्रबंधन करें',
-      activePolicies: 'सक्रिय पॉलिसियां',
-      recommendations: 'सिफारिशें',
-      claimsHistory: 'दावों का इतिहास',
-      termLife: 'टर्म लाइफ इंश्योरेंस',
-      health: 'स्वास्थ्य बीमा',
-      car: 'कार बीमा',
-      coverage: 'कवरेज',
-      premium: 'प्रीमियम',
-      renewalDate: 'नवीनीकरण तिथि',
-      addPolicy: 'नई पॉलिसी जोड़ें',
-      analysis: 'बीमा विश्लेषण',
-      exploreOptions: 'विकल्प देखें',
-      viewAllClaims: 'सभी दावे देखें'
-    },
-
-    documents: {
-      title: 'दस्तावेज़',
-      subtitle: 'अपने वित्तीय दस्तावेज़ों को सुरक्षित रूप से संग्रहीत और प्रबंधित करें',
-      allDocuments: 'सभी दस्तावेज़',
-      identity: 'पहचान दस्तावेज़',
-      banking: 'बैंकिंग दस्तावेज़',
-      upload: 'दस्तावेज़ अपलोड करें',
-      uploadDesc: 'अपनी फाइलों को यहाँ खींचें और छोड़ें या ब्राउज़ करने के लिए क्लिक करें',
-      chooseFiles: 'फाइलें चुनें',
-      supportedFormats: 'समर्थित प्रारूप: PDF, JPG, PNG (अधिकतम 10MB)',
-      search: 'दस्तावेज़ खोजें...',
-      verified: 'सत्यापित',
-      uploadedOn: 'अपलोड किया गया',
-      view: 'देखें',
-      download: 'डाउनलोड',
-      noDocuments: 'कोई दस्तावेज़ नहीं मिला',
-      adjustSearch: 'अपनी खोज या फ़िल्टर मानदंड समायोजित करने का प्रयास करें'
-    },
-
-    reports: {
-      title: 'रिपोर्ट्स',
-      subtitle: 'व्यापक वित्तीय रिपोर्ट और विश्लेषण',
-      monthlyReport: 'मासिक रिपोर्ट',
-      yearlyReport: 'वार्षिक रिपोर्ट',
-      expenseReport: 'व्यय रिपोर्ट',
-      incomeReport: 'आय रिपोर्ट',
-      taxReport: 'कर रिपोर्ट',
-      investmentReport: 'निवेश रिपोर्ट',
-      generateReport: 'रिपोर्ट जेनरेट करें',
-      downloadReport: 'रिपोर्ट डाउनलोड करें',
-      period: 'अवधि',
-      category: 'श्रेणी',
-      amount: 'राशि',
-      date: 'तारीख'
+      },
+      founderTitle: 'सीईओ और संस्थापक',
+      founderDescription: 'लाखों भारतीयों के लिए वास्तविक समस्याओं का समाधान करने वाले प्रौद्योगिकी समाधान बनाने के बारे में भावुक।',
+      founderVision: 'भारत में वित्तीय समावेशन का भविष्य निर्माण'
     }
   },
-  
-  // ... Add all other languages with similar comprehensive translations
+
   ta: {
     nav: {
       features: 'அம்சங்கள்',
@@ -781,48 +491,25 @@ const translations = {
       register: 'பதிவு செய்',
       dashboard: 'டாஷ்போர்டு'
     },
-    hero: {
-      tagline: 'உண்மையான சிக்கல்களைத் தீர்த்தல் • 500M+ இந்தியர்களை மேம்படுத்துதல்',
-      title: "இந்தியாவின் முதல் AI-இயங்கும் நிதி சூப்பர் ஆப்",
-      subtitle: 'AI-உடன்படிக்கை நுண்ணறிவு, தடையற்ற கணக்கு ஒருங்கிணைப்பு மற்றும் தனிப்பயனாக்கப்பட்ட நிதி தயாரிப்புகள் மூலம் 1.4 பில்லியன் இந்தியர்களுக்கு நிதி அணுகலை ஜனநாயகமாக்குதல். டிஜிட்டல்-முதல் தலைமுறைக்காக கட்டப்பட்டது.',
-      founder: 'ராஜ் குமார் குர்ரபு - CEO மற்றும் நிறுவனர்',
+    aa: {
+      title: 'கணக்கு திரட்டி மூலம் உங்கள் அனைத்து வங்கிக் கணக்குகளையும் கண்காணிக்கவும்',
+      subtitle: "Fin360 உங்கள் அனுமதியுடன் உங்கள் அனைத்து வங்கிக் கணக்குகளுடன் பாதுகாப்பாக இணைக்க இந்தியாவின் கணக்கு திரட்டி கட்டமைப்பைப் பயன்படுத்துகிறது.",
+      feature1: 'உங்கள் அனைத்து வங்கிக் கணக்குகளையும் ஒரே இடத்தில் பார்க்கவும்',
+      feature2: 'கணக்குகளில் செலவு முறைகளை கண்காணிக்கவும்',
+      feature3: 'உங்கள் பண ஓட்டம் குறித்த நுண்ணறிவுகளைப் பெறுங்கள்',
+      feature4: 'குறைந்த இருப்புகளுக்கான விழிப்புணர்வுகளை அமைக்கவும்',
+      feature5: 'உங்கள் தரவு எங்கள் சர்வர்களில் ஒருபோதும் சேமிக்கப்படவில்லை',
+      connect: 'உங்கள் கணக்குகளை இணைக்கவும்',
+      trusted: '1M+ இந்தியர்களால் நம்பப்படுகிறது'
+    },
+    team: {
+      title: 'நிறுவனரை சந்திக்கவும்',
       founderTitle: 'CEO மற்றும் நிறுவனர்',
-      founderDesc: 'இந்தியாவில் நிதி உள்ளடக்கத்தின் எதிர்காலத்தை உருவாக்குதல்'
-    },
-    dashboard: {
-      welcome: 'வரவேற்பு',
-      investments: 'முதலீடுகள்',
-      loans: 'கடன்கள்',
-      cards: 'அட்டைகள்',
-      insurance: 'காப்பீடு',
-      documents: 'ஆவணங்கள்',
-      accounts: 'கணக்குகள்',
-      tax: 'வரி',
-      reports: 'அறிக்கைகள்',
-      rewards: 'வெகுமதிகள்',
-      support: 'ஆதரவு',
-      settings: 'அமைப்புகள்',
-      logout: 'வெளியேறு'
-    },
-    reports: {
-      title: 'அறிக்கைகள்',
-      subtitle: 'விரிவான நிதி அறிக்கைகள் மற்றும் பகுப்பாய்வு',
-      monthlyReport: 'மாதாந்திர அறிக்கை',
-      yearlyReport: 'ஆண்டு அறிக்கை',
-      expenseReport: 'செலவு அறிக்கை',
-      incomeReport: 'வருமான அறிக்கை',
-      taxReport: 'வரி அறிக்கை',
-      investmentReport: 'முதலீட்டு அறிக்கை',
-      generateReport: 'அறிக்கையை உருவாக்கு',
-      downloadReport: 'அறிக்கையைப் பதிவிறக்கு',
-      period: 'காலம்',
-      category: 'வகை',
-      amount: 'தொகை',
-      date: 'தேதி'
+      founderDescription: 'லட்சக்கணக்கான இந்தியர்களுக்கான உண்மையான சிக்கல்களைத் தீர்க்கும் தொழில்நுட்ப தீர்வுகளை உருவாக்குவதில் ஆர்வமுள்ளவர்.',
+      founderVision: 'இந்தியாவில் நிதி உள்ளடக்கத்தின் எதிர்காலத்தை கட்டமைத்தல்'
     }
   },
 
-  // Continue for other languages...
   te: {
     nav: {
       features: 'లక్షణాలు',
@@ -834,40 +521,24 @@ const translations = {
       register: 'నమోదు',
       dashboard: 'డ్యాష్‌బోర్డ్'
     },
-    dashboard: {
-      welcome: 'స్వాగతం',
-      investments: 'పెట్టుబడులు',
-      loans: 'రుణాలు',
-      cards: 'కార్డులు',
-      insurance: 'బీమా',
-      documents: 'పత్రాలు',
-      accounts: 'ఖాతాలు',
-      tax: 'పన్ను',
-      reports: 'నివేదికలు',
-      rewards: 'బహుమతులు',
-      support: 'మద్దతు',
-      settings: 'సెట్టింగులు',
-      logout: 'లాగ్ అవుట్'
+    aa: {
+      title: 'ఖాతా అగ్రిగేటర్‌తో మీ అన్ని బ్యాంక్ ఖాతాలను ట్రాక్ చేయండి',
+      subtitle: "Fin360 మీ అనుమతితో మీ అన్ని బ్యాంక్ ఖాతాలకు సురక్షితంగా కనెక్ట్ చేయడానికి భారతదేశం యొక్క ఖాతా అగ్రిగేటర్ ఫ్రేమ్‌వర్క్‌ను ఉపయోగిస్తుంది.",
+      feature1: 'మీ అన్ని బ్యాంక్ ఖాతాలను ఒకే చోట చూడండి',
+      feature2: 'ఖాతాలలో వ్యయ నమూనాలను ట్రాక్ చేయండి',
+      feature3: 'మీ నగదు ప్రవాహంపై అంతర్దృష్టులను పొందండి',
+      feature4: 'తక్కువ బ్యాలెన్స్‌లకు అలర్ట్‌లను సెటప్ చేయండి',
+      feature5: 'మీ డేటా మా సర్వర్‌లలో ఎప్పుడూ నిల్వ చేయబడదు',
+      connect: 'మీ ఖాతాలను కనెక్ట్ చేయండి',
+      trusted: '1M+ భారతీయులచే విశ్వసించబడింది'
     },
-    reports: {
-      title: 'నివేదికలు',
-      subtitle: 'సమగ్ర ఆర్థిక నివేదికలు మరియు విశ్లేషణలు',
-      monthlyReport: 'మాసిక నివేదిక',
-      yearlyReport: 'వార్షిక నివేదిక',
-      expenseReport: 'వ్యయ నివేదిక',
-      incomeReport: 'ఆదాయ నివేదిక',
-      taxReport: 'పన్ను నివేదిక',
-      investmentReport: 'పెట్టుబడి నివేదిక',
-      generateReport: 'నివేదికను రూపొందించండి',
-      downloadReport: 'నివేదికను డౌన్‌లోడ్ చేయండి',
-      period: 'కాలం',
-      category: 'వర్గం',
-      amount: 'మొత్తం',
-      date: 'తేదీ'
+    team: {
+      title: 'వ్యవస్థాపకుడిని కలవండి',
+      founderTitle: 'CEO మరియు వ్యవస్థాపకుడు',
+      founderDescription: 'లక్షలాది భారతీయుల కోసం నిజమైన సమస్యలను పరిష్కరించే సాంకేతిక పరిష్కారాలను రూపొందించడంలో ఆసక్తి గలవారు.',
+      founderVision: 'భారతదేశంలో ఆర్థిక చేరిక యొక్క భవిష్యత్తును నిర్మించడం'
     }
   }
-
-  // Add remaining languages following the same pattern...
 };
 
 interface LanguageContextType {
