@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -23,18 +24,18 @@ export const DashboardSidebar = () => {
   const { t } = useLanguage();
 
   const menuItems = [
-    { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
-    { icon: TrendingUp, label: 'Investments', path: '/investments' },
-    { icon: CreditCard, label: 'Loans', path: '/loans' },
-    { icon: CreditCard, label: 'Cards', path: '/cards' },
-    { icon: Shield, label: 'Insurance', path: '/insurance' },
-    { icon: FileText, label: 'Documents', path: '/documents' },
-    { icon: Banknote, label: 'Accounts', path: '/accounts' },
-    { icon: Calculator, label: 'Tax', path: '/tax' },
-    { icon: BarChart3, label: 'Reports', path: '/reports' },
-    { icon: Gift, label: 'Rewards', path: '/rewards' },
-    { icon: HelpCircle, label: 'Support', path: '/support' },
-    { icon: Settings, label: 'Settings', path: '/settings' }
+    { icon: LayoutDashboard, label: t('nav.dashboard'), path: '/dashboard' },
+    { icon: TrendingUp, label: t('dashboard.investments'), path: '/investments' },
+    { icon: CreditCard, label: t('dashboard.loans'), path: '/loans' },
+    { icon: CreditCard, label: t('dashboard.cards'), path: '/cards' },
+    { icon: Shield, label: t('dashboard.insurance'), path: '/insurance' },
+    { icon: FileText, label: t('dashboard.documents'), path: '/documents' },
+    { icon: Banknote, label: t('dashboard.accounts'), path: '/accounts' },
+    { icon: Calculator, label: t('dashboard.tax'), path: '/tax' },
+    { icon: BarChart3, label: t('dashboard.reports'), path: '/reports' },
+    { icon: Gift, label: t('dashboard.rewards'), path: '/rewards' },
+    { icon: HelpCircle, label: t('dashboard.support'), path: '/support' },
+    { icon: Settings, label: t('dashboard.settings'), path: '/settings' }
   ];
 
   const handleLogout = () => {
@@ -88,7 +89,7 @@ export const DashboardSidebar = () => {
           onClick={handleLogout}
         >
           <LogOut className="h-4 w-4 mr-3" />
-          Logout
+          {t('dashboard.logout')}
         </Button>
       </div>
     </div>

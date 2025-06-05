@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Linkedin, Twitter, Mail } from 'lucide-react';
+import { Linkedin, Mail } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 // Background removal utility functions
 const removeBackground = async (imageElement: HTMLImageElement): Promise<Blob> => {
@@ -95,6 +96,7 @@ const loadImage = (src: string): Promise<HTMLImageElement> => {
 };
 
 export const TeamSection = () => {
+  const { t } = useLanguage();
   const [processedImageUrl, setProcessedImageUrl] = useState<string>('');
   const [isProcessing, setIsProcessing] = useState(false);
   const originalImageUrl = '/lovable-uploads/c2748477-6c90-4e22-b7c0-3569eed06a6f.png';
@@ -131,16 +133,16 @@ export const TeamSection = () => {
   }, []);
 
   return (
-    <section className="py-12 md:py-16 lg:py-20 bg-gray-50">
+    <section className="py-12 md:py-16 lg:py-20 bg-gray-50" id="team">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 md:mb-6 text-gray-900">
-              Meet the Founder
+              {t('team.title')}
             </h2>
             <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
-              Driven by a vision to democratize financial services for every Indian, regardless of their language or location.
+              {t('team.subtitle')}
             </p>
           </div>
 
@@ -151,7 +153,7 @@ export const TeamSection = () => {
                 <div className="mb-6">
                   {isProcessing ? (
                     <div className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto bg-gray-200 animate-pulse flex items-center justify-center border-4 border-emerald-500">
-                      <span className="text-sm text-gray-500">Processing...</span>
+                      <span className="text-sm text-gray-500">{t('team.processing')}</span>
                     </div>
                   ) : (
                     <img 
@@ -165,42 +167,36 @@ export const TeamSection = () => {
                   Raj Kumar Gurrapu
                 </h3>
                 <p className="text-emerald-600 font-semibold mb-4 text-base md:text-lg">
-                  CEO & Founder
+                  {t('team.founderTitle')}
                 </p>
                 <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
-                  Passionate about building technology solutions that solve real problems for millions of Indians. 
-                  With a vision to make financial services accessible to every Indian in their preferred language.
+                  {t('team.founderDescription')}
                 </p>
                 
                 {/* Vision Statement */}
                 <div className="bg-emerald-50 rounded-lg p-4 mb-6">
                   <p className="text-emerald-800 text-sm md:text-base font-medium italic">
-                    "My mission is to empower 500M+ Indians with financial freedom through technology that speaks their language."
+                    {t('team.founderVision')}
                   </p>
                 </div>
 
                 {/* Contact Links */}
                 <div className="flex justify-center space-x-4">
                   <a 
-                    href="mailto:founder@fin360.in" 
+                    href="mailto:gurrapurajkumar99@gmail.com" 
                     className="p-2 bg-emerald-100 text-emerald-600 rounded-full hover:bg-emerald-200 transition-colors"
                     title="Email"
                   >
                     <Mail className="h-5 w-5" />
                   </a>
                   <a 
-                    href="#" 
+                    href="https://www.linkedin.com/in/rajkumargurrapu" 
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-2 bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200 transition-colors"
                     title="LinkedIn"
                   >
                     <Linkedin className="h-5 w-5" />
-                  </a>
-                  <a 
-                    href="#" 
-                    className="p-2 bg-gray-100 text-gray-600 rounded-full hover:bg-gray-200 transition-colors"
-                    title="Twitter"
-                  >
-                    <Twitter className="h-5 w-5" />
                   </a>
                 </div>
               </CardContent>
@@ -211,7 +207,7 @@ export const TeamSection = () => {
           <div className="mt-12 text-center">
             <div className="inline-flex items-center space-x-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full">
               <span className="text-sm md:text-base font-medium">
-                Building the future of financial inclusion in India
+                {t('team.buildingFuture')}
               </span>
             </div>
           </div>

@@ -17,31 +17,28 @@ export const HeroSection = () => {
               <div className="space-y-4 md:space-y-6">
                 <div className="flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium w-fit">
                   <TrendingUp className="h-3 w-3 md:h-4 md:w-4" />
-                  Solving Real Problems • Empowering 500M+ Indians
+                  {t('hero.tagline')}
                 </div>
                 <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight">
-                  India's First AI-Powered
-                  <span className="bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent"> Financial Super App</span>
+                  {t('hero.title')}
+                  <span className="bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent"> {t('hero.titleHighlight')}</span>
                 </h1>
                 <p className="text-base md:text-lg lg:text-xl text-gray-600 leading-relaxed">
-                  Democratizing financial access for 1.4 billion Indians through AI-driven insights, seamless account aggregation, and personalized financial products. Built for the digital-first generation.
+                  {t('hero.subtitle')}
                 </p>
                 
                 {/* Founder Introduction */}
                 <div className="bg-white/80 backdrop-blur-sm rounded-lg p-4 md:p-6 border border-gray-200 shadow-sm">
                   <div className="flex items-center gap-3 md:gap-4">
                     <img 
-                      src="/lovable-uploads/014b7738-8c25-4067-9bec-dfb093df9f58.png" 
+                      src="/lovable-uploads/c2748477-6c90-4e22-b7c0-3569eed06a6f.png" 
                       alt="Raj Kumar Gurrapu - CEO & Founder" 
                       className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover border-2 border-emerald-500"
-                      onError={(e) => {
-                        e.currentTarget.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face";
-                      }}
                     />
                     <div>
                       <h3 className="font-semibold text-gray-900 text-sm md:text-base">Raj Kumar Gurrapu</h3>
-                      <p className="text-xs md:text-sm text-emerald-600 font-medium">CEO & Founder</p>
-                      <p className="text-xs md:text-sm text-gray-600 mt-1">Building the future of financial inclusion in India</p>
+                      <p className="text-xs md:text-sm text-emerald-600 font-medium">{t('hero.founderTitle')}</p>
+                      <p className="text-xs md:text-sm text-gray-600 mt-1">{t('hero.founderMission')}</p>
                     </div>
                   </div>
                 </div>
@@ -49,15 +46,15 @@ export const HeroSection = () => {
                 <div className="grid grid-cols-3 gap-2 md:gap-4 py-4">
                   <div className="text-center">
                     <div className="text-lg md:text-2xl font-bold text-emerald-600">500M+</div>
-                    <div className="text-xs md:text-sm text-gray-600">Addressable Users</div>
+                    <div className="text-xs md:text-sm text-gray-600">{t('hero.addressableUsers')}</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg md:text-2xl font-bold text-blue-600">₹50L Cr</div>
-                    <div className="text-xs md:text-sm text-gray-600">Market Size</div>
+                    <div className="text-xs md:text-sm text-gray-600">{t('hero.marketSize')}</div>
                   </div>
                   <div className="text-center">
                     <div className="text-lg md:text-2xl font-bold text-purple-600">12+</div>
-                    <div className="text-xs md:text-sm text-gray-600">Languages</div>
+                    <div className="text-xs md:text-sm text-gray-600">{t('hero.languages')}</div>
                   </div>
                 </div>
               </div>
@@ -65,17 +62,17 @@ export const HeroSection = () => {
               <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
                 <Button size="lg" className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white hover:from-emerald-600 hover:to-blue-700 px-4 md:px-6 lg:px-8 py-3 md:py-4 text-sm md:text-base lg:text-lg">
                   <Users className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                  Join Beta Version
+                  {t('hero.joinBeta')}
                 </Button>
                 <Button size="lg" variant="outline" className="border-emerald-500 text-emerald-600 hover:bg-emerald-50 px-4 md:px-6 lg:px-8 py-3 md:py-4 text-sm md:text-base lg:text-lg">
                   <Target className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                  Explore Features
+                  {t('hero.exploreFeatures')}
                 </Button>
               </div>
 
               <div className="flex items-center gap-2 text-xs md:text-sm text-gray-600">
                 <Shield className="h-3 w-3 md:h-4 md:w-4 text-emerald-600" />
-                <span>RBI Compliant • Bank-Grade Security • ISO 27001 Certified</span>
+                <span>{t('hero.security')}</span>
               </div>
             </div>
 
@@ -107,10 +104,10 @@ export const HeroSection = () => {
 
               {/* Floating Elements */}
               <div className="absolute -top-1 md:-top-2 -left-1 md:-left-2 bg-emerald-500 text-white px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-medium">
-                850 Credit Score
+                {t('hero.creditScore')}
               </div>
               <div className="absolute -bottom-1 md:-bottom-2 -right-1 md:-right-2 bg-blue-500 text-white px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-medium">
-                ₹2.5L Available Limit
+                {t('hero.availableLimit')}
               </div>
             </div>
           </div>
