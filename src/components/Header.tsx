@@ -9,13 +9,14 @@ export const Header = () => {
   };
 
   return (
-    <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
+    <header className="bg-white/80 backdrop-blur-md border-b border-border/50 sticky top-0 z-50 shadow-card-hover">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm">F</span>
+        <div className="flex items-center space-x-3">
+          <div className="relative w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow">
+            <span className="text-white font-bold text-lg tracking-tight">F</span>
+            <div className="absolute inset-0 bg-gradient-primary rounded-xl opacity-0 hover:opacity-20 transition-opacity duration-300"></div>
           </div>
-          <span className="text-xl font-bold text-slate-800">Finance 360°</span>
+          <span className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">Finance 360°</span>
         </div>
         
         <div className="flex items-center space-x-4">

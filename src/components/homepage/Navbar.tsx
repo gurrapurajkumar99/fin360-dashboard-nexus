@@ -12,32 +12,33 @@ export const Navbar = () => {
   const navigate = useNavigate();
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
+    <nav className="bg-white/80 border-b border-border/50 sticky top-0 z-50 backdrop-blur-md shadow-card-hover">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">F</span>
+          <div className="flex items-center space-x-3">
+            <div className="relative w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow">
+              <span className="text-white font-bold text-lg tracking-tight">F</span>
+              <div className="absolute inset-0 bg-gradient-primary rounded-xl opacity-0 hover:opacity-20 transition-opacity duration-300"></div>
             </div>
-            <span className="text-xl font-bold text-gray-900">Fin360</span>
+            <span className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">Finance 360°</span>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#features" className="text-gray-700 hover:text-emerald-600 transition-colors">
+            <a href="#features" className="text-foreground/70 hover:text-primary transition-colors font-medium">
               {t('nav.features')}
             </a>
-            <a href="#how-it-works" className="text-gray-700 hover:text-emerald-600 transition-colors">
+            <a href="#how-it-works" className="text-foreground/70 hover:text-primary transition-colors font-medium">
               {t('nav.howItWorks')}
             </a>
-            <a href="#testimonials" className="text-gray-700 hover:text-emerald-600 transition-colors">
+            <a href="#testimonials" className="text-foreground/70 hover:text-primary transition-colors font-medium">
               {t('nav.testimonials')}
             </a>
-            <a href="#team" className="text-gray-700 hover:text-emerald-600 transition-colors">
+            <a href="#team" className="text-foreground/70 hover:text-primary transition-colors font-medium">
               {t('nav.team')}
             </a>
-            <a href="#faq" className="text-gray-700 hover:text-emerald-600 transition-colors">
+            <a href="#faq" className="text-foreground/70 hover:text-primary transition-colors font-medium">
               {t('nav.faq')}
             </a>
           </div>
@@ -81,13 +82,13 @@ export const Navbar = () => {
               <Button
                 variant="ghost"
                 onClick={() => navigate('/login')}
-                className="text-gray-700 hover:text-emerald-600"
+                className="text-foreground/70 hover:text-primary font-medium"
               >
                 {t('nav.login')}
               </Button>
               <Button
                 onClick={() => navigate('/register')}
-                className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white hover:from-emerald-600 hover:to-blue-700"
+                className="bg-gradient-primary text-white hover:shadow-glow transition-all duration-300"
               >
                 {t('nav.register')}
               </Button>
