@@ -44,14 +44,15 @@ export const DashboardSidebar = () => {
   };
 
   return (
-    <div className="w-64 bg-white border-r border-gray-200 h-screen flex flex-col">
+    <div className="w-64 bg-card border-r border-border/50 h-screen flex flex-col shadow-card-hover">
       {/* Logo */}
-      <div className="p-6 border-b border-gray-200">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-r from-orange-500 to-green-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm">F</span>
+      <div className="p-6 border-b border-border/50">
+        <div className="flex items-center space-x-3">
+          <div className="relative w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow">
+            <span className="text-white font-bold text-lg tracking-tight">F</span>
+            <div className="absolute inset-0 bg-gradient-primary rounded-xl opacity-0 hover:opacity-20 transition-opacity duration-300"></div>
           </div>
-          <span className="text-xl font-bold text-gray-900">Fin360</span>
+          <span className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">Finance 360°</span>
         </div>
       </div>
 
@@ -66,10 +67,10 @@ export const DashboardSidebar = () => {
               <Button
                 key={item.path}
                 variant={isActive ? "default" : "ghost"}
-                className={`w-full justify-start ${
+                className={`w-full justify-start transition-all duration-300 ${
                   isActive 
-                    ? 'bg-gradient-to-r from-orange-500 to-green-600 text-white' 
-                    : 'text-gray-700 hover:bg-gray-100'
+                    ? 'bg-gradient-primary text-white shadow-glow' 
+                    : 'text-foreground/70 hover:bg-accent/50 hover:text-accent-foreground'
                 }`}
                 onClick={() => navigate(item.path)}
               >
@@ -82,10 +83,10 @@ export const DashboardSidebar = () => {
       </div>
 
       {/* Logout */}
-      <div className="p-3 border-t border-gray-200">
+      <div className="p-3 border-t border-border/50">
         <Button
           variant="ghost"
-          className="w-full justify-start text-red-600 hover:bg-red-50 hover:text-red-700"
+          className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive"
           onClick={handleLogout}
         >
           <LogOut className="h-4 w-4 mr-3" />

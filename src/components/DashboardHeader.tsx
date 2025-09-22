@@ -15,11 +15,11 @@ export const DashboardHeader = () => {
   const { currentLanguage, setLanguage, t } = useLanguage();
 
   return (
-    <header className="bg-white border-b border-gray-200 px-6 py-4">
+    <header className="bg-card/80 backdrop-blur-md border-b border-border/50 px-6 py-4 shadow-card-hover">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">{t('nav.dashboard')}</h1>
-          <p className="text-gray-600">{t('dashboard.welcome')}, John! Here's your financial overview.</p>
+          <h1 className="text-2xl font-bold gradient-text">{t('nav.dashboard')}</h1>
+          <p className="text-muted-foreground">{t('dashboard.welcome')}, John! Here's your financial overview.</p>
         </div>
 
         <div className="flex items-center space-x-4">
@@ -28,7 +28,7 @@ export const DashboardHeader = () => {
             {t('dashboard.export')}
           </Button>
           
-          <Button variant="default" size="sm" className="bg-orange-500 hover:bg-orange-600">
+          <Button variant="default" size="sm" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
             <Plus className="h-4 w-4 mr-2" />
             {t('dashboard.newInvestment')}
           </Button>
@@ -45,7 +45,7 @@ export const DashboardHeader = () => {
                 <DropdownMenuItem
                   key={lang.code}
                   onClick={() => setLanguage(lang.code as Language)}
-                  className={currentLanguage === lang.code ? 'bg-emerald-50 text-emerald-600' : ''}
+                  className={currentLanguage === lang.code ? 'bg-primary/10 text-primary' : ''}
                 >
                   {lang.nativeName}
                 </DropdownMenuItem>
@@ -61,30 +61,30 @@ export const DashboardHeader = () => {
           </Button>
 
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-r from-orange-500 to-green-600 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-primary rounded-full flex items-center justify-center shadow-glow">
               <span className="text-white font-bold text-sm">JD</span>
             </div>
             <div className="text-right">
-              <div className="font-semibold text-gray-800">John Doe</div>
-              <div className="text-xs text-gray-500">{t('dashboard.premiumMember')}</div>
+              <div className="font-semibold text-foreground">John Doe</div>
+              <div className="text-xs text-muted-foreground">{t('dashboard.premiumMember')}</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Credit Report Banner */}
-      <div className="mt-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4">
+      <div className="mt-4 bg-gradient-card border border-border/50 rounded-xl p-4 shadow-card-hover">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <FileText className="h-5 w-5 text-blue-600" />
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <FileText className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="font-semibold text-blue-900">{t('dashboard.freeCredit')}</h3>
-              <p className="text-blue-700 text-sm">{t('dashboard.creditDesc')}</p>
+              <h3 className="font-semibold text-foreground">{t('dashboard.freeCredit')}</h3>
+              <p className="text-muted-foreground text-sm">{t('dashboard.creditDesc')}</p>
             </div>
           </div>
-          <Button className="bg-blue-600 hover:bg-blue-700">
+          <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
             {t('dashboard.viewCreditReport')}
           </Button>
         </div>

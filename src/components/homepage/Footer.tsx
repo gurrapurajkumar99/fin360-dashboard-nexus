@@ -9,28 +9,29 @@ export const Footer = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-gray-900 text-white py-16">
+    <footer className="bg-gradient-to-br from-foreground via-foreground/95 to-foreground/90 text-white py-16">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <div className="flex items-center justify-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">F</span>
+            <div className="flex items-center justify-center space-x-3 mb-4">
+              <div className="relative w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-glow">
+                <span className="text-white font-bold text-lg">F</span>
+                <div className="absolute inset-0 bg-gradient-primary rounded-xl opacity-0 hover:opacity-20 transition-opacity duration-300"></div>
               </div>
-              <span className="text-2xl font-bold">Fin360</span>
+              <span className="text-2xl font-bold gradient-text">Finance 360°</span>
             </div>
-            <p className="text-gray-400 mb-2">{String(t('footer.tagline'))}</p>
-            <p className="text-gray-500">{String(t('footer.description'))}</p>
+            <p className="text-white/70 mb-2">{String(t('footer.tagline'))}</p>
+            <p className="text-white/60">{String(t('footer.description'))}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div>
-              <h4 className="font-semibold mb-4 text-orange-400">{String(t('footer.product'))}</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">{String(t('footer.features'))}</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">{String(t('footer.pricing'))}</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">{String(t('footer.integrations'))}</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">{String(t('footer.faq'))}</a></li>
+              <h4 className="font-semibold mb-4 text-primary-glow">{String(t('footer.product'))}</h4>
+              <ul className="space-y-2 text-white/70">
+                <li><a href="#" className="hover:text-primary-glow transition-colors">{String(t('footer.features'))}</a></li>
+                <li><a href="#" className="hover:text-primary-glow transition-colors">{String(t('footer.pricing'))}</a></li>
+                <li><a href="#" className="hover:text-primary-glow transition-colors">{String(t('footer.integrations'))}</a></li>
+                <li><a href="#" className="hover:text-primary-glow transition-colors">{String(t('footer.faq'))}</a></li>
               </ul>
             </div>
             
@@ -62,7 +63,7 @@ export const Footer = () => {
                 <div className="pt-4">
                   <Button 
                     onClick={() => navigate('/register')}
-                    className="bg-gradient-to-r from-orange-500 to-green-600 hover:from-orange-600 hover:to-green-700 w-full"
+                    className="bg-gradient-primary hover:shadow-glow transition-all duration-300 w-full"
                   >
                     {String(t('nav.register'))}
                   </Button>

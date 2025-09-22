@@ -41,16 +41,17 @@ export const LoginForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-emerald-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md bg-white/80 backdrop-blur-sm border-0 shadow-xl">
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-secondary/20 flex items-center justify-center p-4">
+      <Card className="w-full max-w-md bg-card/80 backdrop-blur-md border border-border/50 shadow-elegant">
         <CardHeader className="text-center">
-          <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <div className="relative w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow">
             <Shield className="h-6 w-6 text-white" />
+            <div className="absolute inset-0 bg-gradient-primary rounded-xl opacity-0 hover:opacity-20 transition-opacity duration-300"></div>
           </div>
-          <CardTitle className="text-2xl font-bold text-slate-800">
-            Welcome to Fin360
+          <CardTitle className="text-2xl font-bold gradient-text">
+            Welcome to Finance 360°
           </CardTitle>
-          <p className="text-slate-600">
+          <p className="text-muted-foreground">
             Your complete financial overview in one secure place
           </p>
         </CardHeader>
@@ -73,12 +74,12 @@ export const LoginForm = () => {
               </div>
               <Button 
                 type="submit" 
-                className="w-full bg-gradient-to-r from-emerald-500 to-blue-600"
+                className="w-full bg-gradient-primary hover:shadow-glow transition-all duration-300"
                 disabled={isLoading || panNumber.length !== 10}
               >
                 {isLoading ? 'Sending OTP...' : 'Send OTP'}
               </Button>
-              <p className="text-xs text-slate-500 text-center">
+              <p className="text-xs text-muted-foreground text-center">
                 We use bank-grade security to protect your data
               </p>
             </form>
@@ -104,7 +105,7 @@ export const LoginForm = () => {
               </div>
               <Button 
                 type="submit" 
-                className="w-full bg-gradient-to-r from-emerald-500 to-blue-600"
+                className="w-full bg-gradient-primary hover:shadow-glow transition-all duration-300"
                 disabled={isLoading || otp.length !== 6}
               >
                 {isLoading ? 'Verifying...' : 'Verify OTP'}
@@ -146,7 +147,7 @@ export const LoginForm = () => {
               <div className="flex gap-3">
                 <Button 
                   onClick={handleConsentAccept}
-                  className="flex-1 bg-gradient-to-r from-emerald-500 to-blue-600"
+                  className="flex-1 bg-gradient-primary hover:shadow-glow transition-all duration-300"
                 >
                   I Agree
                 </Button>
