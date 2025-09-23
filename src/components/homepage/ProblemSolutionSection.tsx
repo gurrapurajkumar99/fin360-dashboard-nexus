@@ -20,7 +20,7 @@ export const ProblemSolutionSection = () => {
       icon: Users,
       title: 'Language Barriers',
       description: 'Most financial apps are in English, excluding millions of regional language users.',
-      stat: '500M+',
+      stat: '70%',
       image: '/lovable-uploads/b7ecae41-c5bb-45e6-9ec1-6e98bb4ad806.png'
     },
     {

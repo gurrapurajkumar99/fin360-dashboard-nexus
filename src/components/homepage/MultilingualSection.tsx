@@ -34,12 +34,12 @@ export const MultilingualSection = () => {
                 alt="Multilingual Support - Welcome to Finance 360 in Multiple Languages" 
                 className="w-full h-auto rounded-2xl shadow-2xl"
               />
-              <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+              <div className="absolute -bottom-4 -right-4 bg-glass backdrop-blur-lg p-4 rounded-xl border border-white/20 shadow-elegant">
                 <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-emerald-600" />
-                  <span className="font-semibold text-gray-800">500M+ Indians</span>
+                  <Users className="h-5 w-5 text-primary" />
+                  <span className="font-semibold gradient-text">All Indians</span>
                 </div>
-                <p className="text-sm text-gray-600">Can access in their language</p>
+                <p className="text-sm text-muted-foreground">Can access in their language</p>
               </div>
             </div>
 
@@ -70,9 +70,9 @@ export const MultilingualSection = () => {
                   <div className="text-2xl font-bold text-emerald-600">10+</div>
                   <div className="text-sm text-gray-600">Languages</div>
                 </div>
-                <div className="text-center p-4 bg-white/60 rounded-lg">
-                  <div className="text-2xl font-bold text-blue-600">500M+</div>
-                  <div className="text-sm text-gray-600">Users Reached</div>
+                <div className="text-center p-4 bg-glass backdrop-blur-lg rounded-lg border border-white/20">
+                  <div className="text-2xl font-bold gradient-text">∞</div>
+                  <div className="text-sm text-muted-foreground">Limitless Reach</div>
                 </div>
                 <div className="text-center p-4 bg-white/60 rounded-lg">
                   <div className="text-2xl font-bold text-purple-600">100%</div>

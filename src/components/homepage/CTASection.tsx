@@ -50,7 +50,7 @@ export const CTASection = () => {
           <div className="mt-6 md:mt-8 text-center">
             <div className="inline-flex items-center space-x-2 text-emerald-100 bg-white/10 rounded-full px-3 md:px-4 py-2">
               <Target className="h-4 w-4 md:h-5 md:w-5" />
-              <span className="text-xs md:text-sm lg:text-base">Empowering 500M+ Indians with Financial Freedom</span>
+              <span className="text-xs md:text-sm lg:text-base">Transforming Financial Lives Across India</span>
             </div>
           </div>
         </div>
