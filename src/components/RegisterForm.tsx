@@ -127,13 +127,14 @@ export const RegisterForm = () => {
               </div>
               <p className="text-center text-sm text-gray-600">
                 Already have an account?{' '}
-                <button 
+                <Button 
                   type="button"
+                  variant="link"
                   onClick={handleLoginRedirect}
-                  className="text-orange-600 hover:underline font-medium"
+                  className="text-primary hover:underline font-medium p-0 h-auto"
                 >
                   Sign in
-                </button>
+                </Button>
               </p>
             </form>
           )}
