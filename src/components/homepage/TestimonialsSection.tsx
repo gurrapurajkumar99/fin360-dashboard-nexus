@@ -9,28 +9,12 @@ export const TestimonialsSection = () => {
 
   const testimonials = [
     {
-      name: 'Aditya Sharma',
-      role: 'Software Engineer',
-      location: 'Bangalore',
-      content: 'Fin360 has completely transformed how I manage my finances. I can now track all my investments, loans, and insurance policies in one place. The AI recommendations helped me choose a credit card that saved me ₹15,000 in annual fees!',
+      name: 'Early Beta Tester',
+      role: 'Financial Planning Enthusiast',
+      location: 'India',
+      content: 'The concept of having all financial information in one place with multilingual support is exactly what the Indian market needs. Looking forward to seeing this platform grow.',
       rating: 5,
-      avatar: '👨‍💻'
-    },
-    {
-      name: 'Priya Patel',
-      role: 'Marketing Manager',
-      location: 'Mumbai',
-      content: 'As someone who manages multiple bank accounts and investments, Fin360 has been a game-changer. The account aggregator feature gives me a complete picture of my finances, and the regional language support means my parents can use it too!',
-      rating: 5,
-      avatar: '👩‍💼'
-    },
-    {
-      name: 'Arjun Singh',
-      role: 'Government Employee',
-      location: 'Jaipur',
-      content: 'After using Fin360 for just 3 months, I discovered two insurance policies I was paying for but didn\'t need. The app\'s recommendations helped me consolidate my policies and save money while improving my coverage.',
-      rating: 5,
-      avatar: '👨‍💼'
+      avatar: '👤'
     }
   ];
 
@@ -47,7 +31,7 @@ export const TestimonialsSection = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="max-w-2xl mx-auto">
             {testimonials.map((testimonial, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white">
                 <CardContent className="p-6">

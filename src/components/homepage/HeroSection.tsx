@@ -66,27 +66,6 @@ export const HeroSection = () => {
             </div>
           </div>
 
-          {/* Enhanced Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-8 bg-glass backdrop-blur-lg rounded-2xl border border-white/20 shadow-elegant hover:shadow-glow transition-all duration-500">
-              <div className="text-4xl md:text-5xl font-bold gradient-text mb-3">
-                {String(t('hero.stats.users'))}
-              </div>
-              <div className="text-muted-foreground font-medium">{String(t('hero.stats.usersLabel'))}</div>
-            </div>
-            <div className="text-center p-8 bg-glass backdrop-blur-lg rounded-2xl border border-white/20 shadow-elegant hover:shadow-glow transition-all duration-500">
-              <div className="text-4xl md:text-5xl font-bold gradient-text mb-3">
-                {String(t('hero.stats.market'))}
-              </div>
-              <div className="text-muted-foreground font-medium">{String(t('hero.stats.marketLabel'))}</div>
-            </div>
-            <div className="text-center p-8 bg-glass backdrop-blur-lg rounded-2xl border border-white/20 shadow-elegant hover:shadow-glow transition-all duration-500">
-              <div className="text-4xl md:text-5xl font-bold gradient-text mb-3">
-                {String(t('hero.stats.languages'))}
-              </div>
-              <div className="text-muted-foreground font-medium">{String(t('hero.stats.languagesLabel'))}</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
