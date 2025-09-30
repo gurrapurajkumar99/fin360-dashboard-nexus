@@ -58,8 +58,6 @@ export const Footer = () => {
             <div>
               <h4 className="font-semibold mb-4 text-purple-400">{String(t('footer.contact'))}</h4>
               <div className="space-y-2 text-gray-400">
-                <p>founder@fin360.in</p>
-                <p>+91-9876543210</p>
                 <div className="pt-4">
                   <Button 
                     onClick={() => navigate('/register')}
