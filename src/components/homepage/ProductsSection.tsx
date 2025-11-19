@@ -11,29 +11,29 @@ export const ProductsSection = () => {
   const products = [
     {
       icon: CreditCard,
-      title: t('products.creditCards'),
-      description: t('products.creditCardsDesc'),
+      title: t('products.creditCards.title'),
+      description: t('products.creditCards.desc'),
       color: 'blue',
       image: '💳'
     },
     {
       icon: Home,
-      title: t('products.loans'),
-      description: t('products.loansDesc'),
+      title: t('products.loans.title'),
+      description: t('products.loans.desc'),
       color: 'emerald',
       image: '🏠'
     },
     {
       icon: Shield,
-      title: t('products.insurance'),
-      description: t('products.insuranceDesc'),
+      title: t('products.insurance.title'),
+      description: t('products.insurance.desc'),
       color: 'purple',
       image: '🛡️'
     },
     {
       icon: TrendingUp,
-      title: t('products.investments'),
-      description: t('products.investmentsDesc'),
+      title: t('products.investments.title'),
+      description: t('products.investments.desc'),
       color: 'orange',
       image: '📈'
     }
