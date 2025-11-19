@@ -15,7 +15,7 @@ const removeBackground = async (imageElement: HTMLImageElement): Promise<Blob> =
     env.useBrowserCache = false;
     
     const segmenter = await pipeline('image-segmentation', 'Xenova/segformer-b0-finetuned-ade-512-512', {
-      device: 'webgpu',
+      device: 'wasm',
     });
     
     // Convert HTMLImageElement to canvas
