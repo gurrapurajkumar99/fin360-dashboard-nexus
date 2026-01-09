@@ -211,10 +211,6 @@ export const DashboardHeader = () => {
             {t('dashboard.export')}
           </Button>
           
-          <Button variant="default" size="sm" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-            <Plus className="h-4 w-4 mr-2" />
-            {t('dashboard.newInvestment')}
-          </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

@@ -11,7 +11,8 @@ import {
   BarChart3, 
   IndianRupee,
   Target,
-  Plus
+  Plus,
+  Link2
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
@@ -106,6 +107,27 @@ export const InvestmentsPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Investments</h1>
               <p className="text-gray-600">Track and manage your investment portfolio</p>
             </div>
+
+            {/* Investment Aggregator Card */}
+            <Card className="bg-gradient-to-r from-orange-50 to-green-50 border-orange-200 shadow-md mb-6">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-orange-100 rounded-xl">
+                      <Link2 className="h-6 w-6 text-orange-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-800 text-lg">Investment Aggregator</h3>
+                      <p className="text-gray-600">Connect your Groww, Zerodha, Angel Broking, and Upstox accounts to track all investments in one place.</p>
+                    </div>
+                  </div>
+                  <Button className="bg-orange-500 hover:bg-orange-600">
+                    <Link2 className="h-4 w-4 mr-2" />
+                    Connect Accounts
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Tabs */}
             <div className="flex gap-4 mb-6">
