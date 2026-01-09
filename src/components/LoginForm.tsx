@@ -37,7 +37,7 @@ export const LoginForm = () => {
   const handleConsentAccept = () => {
     // Simulate login success - redirect to dashboard
     localStorage.setItem('fin360_authenticated', 'true');
-    navigate('/dashboard');
+    window.location.href = '/dashboard';
   };
 
   return (
