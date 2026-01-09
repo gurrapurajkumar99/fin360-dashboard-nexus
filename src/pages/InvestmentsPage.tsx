@@ -12,7 +12,13 @@ import {
   IndianRupee,
   Target,
   Plus,
-  Link2
+  Link2,
+  Sparkles,
+  Brain,
+  AlertCircle,
+  CheckCircle2,
+  ArrowUpRight,
+  Lightbulb
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
@@ -31,10 +37,45 @@ export const InvestmentsPage = () => {
   ];
 
   const allocationData = [
-    { name: 'Mutual Funds', value: 460000, percentage: 41, color: '#FF6B35' },
-    { name: 'Stocks', value: 302400, percentage: 27, color: '#F7931E' },
-    { name: 'Fixed Deposits', value: 201600, percentage: 18, color: '#FFD23F' },
-    { name: 'PPF', value: 156800, percentage: 14, color: '#06D6A0' },
+    { name: 'Mutual Funds', value: 320000, percentage: 25, color: '#FF6B35' },
+    { name: 'Stocks', value: 256000, percentage: 20, color: '#F7931E' },
+    { name: 'Bonds', value: 192000, percentage: 15, color: '#FFD23F' },
+    { name: 'F&O', value: 128000, percentage: 10, color: '#06D6A0' },
+    { name: 'PMS', value: 160000, percentage: 12.5, color: '#8B5CF6' },
+    { name: 'AIF', value: 96000, percentage: 7.5, color: '#EC4899' },
+    { name: 'NPS', value: 64000, percentage: 5, color: '#3B82F6' },
+    { name: 'Gold/ETFs', value: 64000, percentage: 5, color: '#EAB308' },
+  ];
+
+  const aiRecommendations = [
+    {
+      type: 'rebalance',
+      title: 'Portfolio Rebalancing Suggested',
+      description: 'Your equity allocation is 5% above target. Consider shifting ₹64,000 to debt instruments for optimal risk-adjusted returns.',
+      priority: 'high',
+      action: 'Rebalance Now'
+    },
+    {
+      type: 'opportunity',
+      title: 'High-Growth Opportunity Detected',
+      description: 'Based on your risk profile, Axis Small Cap Fund shows 18% CAGR potential. Consider allocating ₹25,000 monthly via SIP.',
+      priority: 'medium',
+      action: 'Start SIP'
+    },
+    {
+      type: 'tax',
+      title: 'Tax Harvesting Opportunity',
+      description: 'You can save ₹15,000 in LTCG tax by booking profits in HDFC Top 100 and reinvesting after 30 days.',
+      priority: 'medium',
+      action: 'View Strategy'
+    },
+    {
+      type: 'diversify',
+      title: 'Sector Diversification Alert',
+      description: 'Your portfolio is 40% concentrated in Banking sector. Diversify into IT & Pharma to reduce sectoral risk.',
+      priority: 'low',
+      action: 'Explore Options'
+    }
   ];
 
   const investments = [
@@ -129,8 +170,57 @@ export const InvestmentsPage = () => {
               </CardContent>
             </Card>
 
+            {/* AI Recommendations Section */}
+            <Card className="bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border-purple-200 shadow-md mb-6">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-gray-800">
+                  <div className="p-2 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-lg">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </div>
+                  AI Investment Recommendations
+                  <Badge className="bg-purple-100 text-purple-700 ml-2">Powered by AI</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {aiRecommendations.map((rec, index) => (
+                    <div 
+                      key={index} 
+                      className={`p-4 rounded-xl border-l-4 bg-white/70 backdrop-blur-sm ${
+                        rec.priority === 'high' ? 'border-l-red-500' : 
+                        rec.priority === 'medium' ? 'border-l-orange-500' : 'border-l-green-500'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          {rec.type === 'rebalance' && <Brain className="h-4 w-4 text-purple-600" />}
+                          {rec.type === 'opportunity' && <ArrowUpRight className="h-4 w-4 text-green-600" />}
+                          {rec.type === 'tax' && <CheckCircle2 className="h-4 w-4 text-blue-600" />}
+                          {rec.type === 'diversify' && <Lightbulb className="h-4 w-4 text-orange-600" />}
+                          <span className="font-semibold text-gray-800 text-sm">{rec.title}</span>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className={`text-xs ${
+                            rec.priority === 'high' ? 'border-red-300 text-red-600' : 
+                            rec.priority === 'medium' ? 'border-orange-300 text-orange-600' : 'border-green-300 text-green-600'
+                          }`}
+                        >
+                          {rec.priority}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
+                      <Button size="sm" variant="outline" className="text-purple-600 border-purple-300 hover:bg-purple-50">
+                        {rec.action}
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Tabs */}
-            <div className="flex gap-4 mb-6">
+            <div className="flex gap-4 mb-6 flex-wrap">
               <Button
                 variant={activeTab === 'portfolio' ? 'default' : 'outline'}
                 onClick={() => setActiveTab('portfolio')}
@@ -229,7 +319,10 @@ export const InvestmentsPage = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <Card className="bg-white shadow-md">
                     <CardHeader>
-                      <CardTitle>Portfolio Performance</CardTitle>
+                      <CardTitle className="flex items-center gap-2">
+                        <TrendingUp className="h-5 w-5 text-orange-600" />
+                        Portfolio Performance
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ResponsiveContainer width="100%" height={300}>
@@ -247,24 +340,41 @@ export const InvestmentsPage = () => {
                           />
                         </LineChart>
                       </ResponsiveContainer>
+                      <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t">
+                        <div className="text-center">
+                          <p className="text-sm text-gray-600">1M Return</p>
+                          <p className="font-semibold text-green-600">+2.4%</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-gray-600">6M Return</p>
+                          <p className="font-semibold text-green-600">+8.7%</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-gray-600">1Y Return</p>
+                          <p className="font-semibold text-green-600">+14.2%</p>
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
 
                   <Card className="bg-white shadow-md">
                     <CardHeader>
-                      <CardTitle>Asset Allocation</CardTitle>
+                      <CardTitle className="flex items-center gap-2">
+                        <PieChart className="h-5 w-5 text-purple-600" />
+                        Asset Allocation
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="flex items-center justify-between">
-                        <ResponsiveContainer width="60%" height={250}>
+                        <ResponsiveContainer width="50%" height={250}>
                           <RechartsPieChart>
                             <Pie
                               data={allocationData}
                               cx="50%"
                               cy="50%"
                               innerRadius={40}
-                              outerRadius={100}
-                              paddingAngle={5}
+                              outerRadius={90}
+                              paddingAngle={3}
                               dataKey="value"
                             >
                               {allocationData.map((entry, index) => (
@@ -274,15 +384,20 @@ export const InvestmentsPage = () => {
                             <Tooltip />
                           </RechartsPieChart>
                         </ResponsiveContainer>
-                        <div className="space-y-2">
+                        <div className="space-y-1.5 flex-1">
                           {allocationData.map((item, index) => (
-                            <div key={index} className="flex items-center space-x-2">
-                              <div 
-                                className="w-3 h-3 rounded-full" 
-                                style={{ backgroundColor: item.color }}
-                              ></div>
-                              <span className="text-sm text-gray-600">{item.name}</span>
-                              <span className="text-sm font-semibold">{item.percentage}%</span>
+                            <div key={index} className="flex items-center justify-between text-sm">
+                              <div className="flex items-center gap-2">
+                                <div 
+                                  className="w-2.5 h-2.5 rounded-full" 
+                                  style={{ backgroundColor: item.color }}
+                                ></div>
+                                <span className="text-gray-600">{item.name}</span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-semibold">{item.percentage}%</span>
+                                <span className="text-gray-500 text-xs">₹{(item.value/1000).toFixed(0)}K</span>
+                              </div>
                             </div>
                           ))}
                         </div>
