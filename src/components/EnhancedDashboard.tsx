@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { 
   TrendingUp, 
   TrendingDown, 
@@ -117,6 +118,8 @@ export const EnhancedDashboard = () => {
 
   return (
     <div className="p-6 space-y-6">
+      <AIRecommendations section="overview" />
+
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {metrics.map((metric) => {
