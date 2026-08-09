@@ -9,17 +9,8 @@ export const TeamSection = () => {
 
   const founders = [
     {
-      name: "Akshay Patel M",
-      role: "Co-Founder",
-      image: "/lovable-uploads/akshay-patel.png",
-      description: "Passionate about revolutionizing financial technology and making financial services accessible to everyone across India.",
-      vision: "Building a future where financial management is simple, transparent, and empowering for all.",
-      email: "akshay@fin360.in",
-      linkedin: "https://www.linkedin.com/in/akshaypatelm"
-    },
-    {
       name: "Raj Kumar",
-      role: "Co-Founder",
+      role: "Founder",
       image: "/lovable-uploads/c2748477-6c90-4e22-b7c0-3569eed06a6f.png",
       description: "Dedicated to creating innovative solutions that simplify personal finance management for millions of Indians.",
       vision: "Empowering every Indian with the tools to achieve financial freedom and security.",
@@ -35,7 +26,7 @@ export const TeamSection = () => {
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 md:mb-6 text-gray-900">
-              Meet the Founders
+              Meet the Founder
             </h2>
             <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
               {t('team.subtitle')}
@@ -43,7 +34,7 @@ export const TeamSection = () => {
           </div>
 
           {/* Founders Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8 max-w-xl mx-auto">
             {founders.map((founder, index) => (
               <Card key={index} className="hover:shadow-lg transition-all duration-300 bg-white">
                 <CardContent className="p-6 md:p-8 text-center">
