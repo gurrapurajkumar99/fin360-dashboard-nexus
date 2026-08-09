@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 
 export const SupportPage = () => {
   const tickets = [
@@ -74,6 +75,8 @@ export const SupportPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Support Center</h1>
               <p className="text-gray-600">Get help with your Fin360 account and services</p>
             </div>
+
+            <AIRecommendations section="support" />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Contact Options */}

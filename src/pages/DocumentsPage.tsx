@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export const DocumentsPage = () => {
@@ -125,6 +126,8 @@ export const DocumentsPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">{t('documents.title')}</h1>
               <p className="text-gray-600">{t('documents.subtitle')}</p>
             </div>
+
+            <AIRecommendations section="documents" />
 
             {/* Upload Section */}
             <Card className="bg-white shadow-md mb-6">

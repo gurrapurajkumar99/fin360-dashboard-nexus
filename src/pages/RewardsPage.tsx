@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 
 export const RewardsPage = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -100,6 +101,8 @@ export const RewardsPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Rewards & Achievements</h1>
               <p className="text-gray-600">Track your financial progress and earn rewards for good financial habits</p>
             </div>
+
+            <AIRecommendations section="rewards" />
 
             {/* Tabs */}
             <div className="flex gap-4 mb-6">

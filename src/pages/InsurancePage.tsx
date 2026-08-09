@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export const InsurancePage = () => {
@@ -99,6 +100,8 @@ export const InsurancePage = () => {
               <h1 className="text-3xl font-bold text-gray-800">{t('insurance.title')}</h1>
               <p className="text-gray-600">{t('insurance.subtitle')}</p>
             </div>
+
+            <AIRecommendations section="insurance" />
 
             {/* Tabs */}
             <div className="flex gap-4 mb-6">
