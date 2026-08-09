@@ -82,8 +82,8 @@ export const FeaturesSection = () => {
               return (
                 <Card key={index} className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <CardContent className="p-6">
-                    <div className={`w-12 h-12 bg-${feature.color}-100 rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className={`h-6 w-6 text-${feature.color}-600`} />
+                    <div className={`w-12 h-12 ${feature.iconWrapper} rounded-xl flex items-center justify-center mb-4`}>
+                      <Icon className={`h-6 w-6 ${feature.iconColor}`} />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-800 mb-3">
                       {String(feature.title)}
