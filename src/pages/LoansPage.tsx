@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LineChart, Line } from 'recharts';
 
@@ -123,6 +124,8 @@ export const LoansPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Loans</h1>
               <p className="text-gray-600">Manage your loans and explore new offers</p>
             </div>
+
+            <AIRecommendations section="loans" />
 
             {/* Tabs */}
             <div className="flex gap-4 mb-6">

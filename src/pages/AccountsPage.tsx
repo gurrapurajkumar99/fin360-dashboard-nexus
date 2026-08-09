@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
@@ -202,6 +203,8 @@ export const AccountsPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Bank Accounts</h1>
               <p className="text-gray-600">Connect and manage all your bank accounts through Account Aggregator framework</p>
             </div>
+
+            <AIRecommendations section="accounts" />
 
             {/* Tabs */}
             <div className="flex gap-4 mb-6">

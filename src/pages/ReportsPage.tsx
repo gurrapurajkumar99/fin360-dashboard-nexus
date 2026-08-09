@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 import { useLanguage } from '@/contexts/LanguageContext';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart as RechartsPieChart, Pie, Cell } from 'recharts';
 
@@ -61,6 +62,8 @@ export const ReportsPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">{t('reports.title')}</h1>
               <p className="text-gray-600">{t('reports.subtitle')}</p>
             </div>
+
+            <AIRecommendations section="reports" />
 
             {/* Action Buttons */}
             <div className="flex gap-4 mb-6">

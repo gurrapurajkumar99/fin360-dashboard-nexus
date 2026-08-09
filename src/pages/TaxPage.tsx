@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { AIRecommendations } from "@/components/AIRecommendations";
 
 export const TaxPage = () => {
   const taxSections = [
@@ -50,6 +51,8 @@ export const TaxPage = () => {
               <h1 className="text-3xl font-bold text-gray-800">Tax Planning</h1>
               <p className="text-gray-600">Plan and optimize your tax savings</p>
             </div>
+
+            <AIRecommendations section="tax" />
 
             {/* Tax Overview */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">

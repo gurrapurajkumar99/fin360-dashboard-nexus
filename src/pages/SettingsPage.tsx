@@ -13,10 +13,12 @@ import {
   Globe,
   CreditCard,
   Eye,
-  EyeOff
+  EyeOff,
+  Crown
 } from 'lucide-react';
 import { DashboardSidebar } from "@/components/DashboardSidebar";
 import { DashboardHeader } from "@/components/DashboardHeader";
+import { PlusMembership } from "@/components/PlusMembership";
 
 export const SettingsPage = () => {
   const [activeTab, setActiveTab] = useState('profile');
@@ -73,6 +75,14 @@ export const SettingsPage = () => {
                         <Globe className="h-4 w-4 mr-2" />
                         Preferences
                       </Button>
+                      <Button
+                        variant={activeTab === 'membership' ? 'default' : 'ghost'}
+                        className="w-full justify-start"
+                        onClick={() => setActiveTab('membership')}
+                      >
+                        <Crown className="h-4 w-4 mr-2" />
+                        Plus Membership
+                      </Button>
                     </nav>
                   </CardContent>
                 </Card>
@@ -80,6 +90,8 @@ export const SettingsPage = () => {
 
               {/* Settings Content */}
               <div className="lg:col-span-3">
+                {activeTab === 'membership' && <PlusMembership />}
+
                 {activeTab === 'profile' && (
                   <Card className="bg-white shadow-md">
                     <CardHeader>
