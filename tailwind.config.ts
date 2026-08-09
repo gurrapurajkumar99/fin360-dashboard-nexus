@@ -8,6 +8,16 @@ export default {
 		"./app/**/*.{ts,tsx}",
 		"./src/**/*.{ts,tsx}",
 	],
+	// Some sections build color classes dynamically (e.g. `bg-${color}-100`),
+	// so these variants must be generated explicitly.
+	safelist: [
+		{
+			pattern: /(bg|text|border)-(orange|blue|purple|green|indigo|teal|red|yellow|pink|emerald|cyan|amber|violet|rose|sky|slate|gray)-(100|200|400|500|600|700|800)/,
+		},
+		{
+			pattern: /bg-(orange|blue|purple|green|indigo|teal|red|yellow|pink|emerald|cyan|amber|violet|rose|sky)-100\/20/,
+		},
+	],
 	prefix: "",
 	theme: {
 		container: {

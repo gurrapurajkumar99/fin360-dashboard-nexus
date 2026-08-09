@@ -20,37 +20,43 @@ export const FeaturesSection = () => {
       icon: CreditCard,
       title: t('features.panIntegration.title'),
       description: t('features.panIntegration.desc'),
-      color: 'orange'
+      iconWrapper: 'bg-orange-100',
+      iconColor: 'text-orange-600'
     },
     {
       icon: FileText,
       title: t('features.creditReport.title'),
       description: t('features.creditReport.desc'),
-      color: 'blue'
+      iconWrapper: 'bg-blue-100',
+      iconColor: 'text-blue-600'
     },
     {
       icon: Brain,
       title: t('features.aiRecommendations.title'),
       description: t('features.aiRecommendations.desc'),
-      color: 'purple'
+      iconWrapper: 'bg-purple-100',
+      iconColor: 'text-purple-600'
     },
     {
       icon: Heart,
       title: t('features.healthScore.title'),
       description: t('features.healthScore.desc'),
-      color: 'green'
+      iconWrapper: 'bg-green-100',
+      iconColor: 'text-green-600'
     },
     {
       icon: Globe2,
       title: t('features.languageSupport.title'),
       description: t('features.languageSupport.desc'),
-      color: 'indigo'
+      iconWrapper: 'bg-indigo-100',
+      iconColor: 'text-indigo-600'
     },
     {
       icon: BarChart3,
       title: t('features.investmentAggregator.title'),
       description: t('features.investmentAggregator.desc'),
-      color: 'teal'
+      iconWrapper: 'bg-teal-100',
+      iconColor: 'text-teal-600'
     }
   ];
 
@@ -76,8 +82,8 @@ export const FeaturesSection = () => {
               return (
                 <Card key={index} className="bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                   <CardContent className="p-6">
-                    <div className={`w-12 h-12 bg-${feature.color}-100 rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className={`h-6 w-6 text-${feature.color}-600`} />
+                    <div className={`w-12 h-12 ${feature.iconWrapper} rounded-xl flex items-center justify-center mb-4`}>
+                      <Icon className={`h-6 w-6 ${feature.iconColor}`} />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-800 mb-3">
                       {String(feature.title)}
