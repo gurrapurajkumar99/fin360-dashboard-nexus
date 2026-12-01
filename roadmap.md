@@ -1,6 +1,6 @@
 # Project update roadmap
 
-- [ ] Update README with current app features, correct live links, repository source, and setup instructions.
-- [ ] Replace dead homepage navigation and footer destinations with working section or support links.
-- [ ] Add Vercel SPA routing fallback so dashboard URLs work on direct visits and refreshes.
-- [ ] Verify link targets, app behavior, and the final saved work.
+- [x] Remove the unused Hugging Face dependency that pulls in `onnxruntime-node`.
+- [x] Regenerate the npm and Bun lockfiles without `onnxruntime-node`.
+- [x] Verify a clean npm install and production build.
+- [x] Commit the verified dependency cleanup.
