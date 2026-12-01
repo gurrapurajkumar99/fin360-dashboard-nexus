@@ -1,6 +1,7 @@
-# Project update roadmap
+# White-screen verification
 
-- [x] Remove the unused Hugging Face dependency that pulls in `onnxruntime-node`.
-- [x] Regenerate the npm and Bun lockfiles without `onnxruntime-node`.
-- [x] Verify a clean npm install and production build.
-- [x] Commit the verified dependency cleanup.
+- [x] Inspect browser console, runtime, and development-server diagnostics.
+- [x] Verify the homepage and authenticated dashboard on preview and published URLs.
+- [ ] Verify npm install, production build, development server, and production preview.
+- [ ] Fix only a confirmed cause; keep the interface and features unchanged.
+- [ ] Confirm the published URL and latest GitHub commit.
